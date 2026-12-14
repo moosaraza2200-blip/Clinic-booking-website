@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6f1">
+  <title>Clinic Admin | Lumière</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { ivory: '#f8f6f1', forest: '#173e35', gold: '#b89255', ink: '#202923' }, fontFamily: { sans: ['DM Sans', 'sans-serif'], serif: ['Playfair Display', 'serif'] } } } };
+  </script>
+  <style>body{background:#f8f6f1}.soft-shadow{box-shadow:0 18px 55px rgba(27,45,37,.08)}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}</style>
+</head>
+<body class="font-sans text-ink antialiased">
+  <header class="border-b border-black/5 bg-white/80">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+      <a href="/" class="flex items-center gap-3">
+        <span class="grid h-10 w-10 place-items-center rounded-full border border-gold font-serif text-xl text-forest">L</span>
+        <span class="leading-tight"><span class="block font-serif text-lg text-forest">Lumière</span><span class="block text-[9px] uppercase tracking-[.24em] text-stone-500">Clinic dashboard</span></span>
+      </a>
+      <div class="flex items-center gap-4"><a href="/" class="text-sm text-stone-500 hover:text-forest">View website <span aria-hidden="true">↗</span></a><button id="logout" class="hidden rounded-full border border-stone-200 px-4 py-2 text-xs font-semibold text-stone-600 hover:border-forest hover:text-forest">Log out</button></div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-5 py-10 lg:px-8 lg:py-14">
+    <section class="mb-9 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+      <div><p class="mb-2 text-xs uppercase tracking-[.22em] text-gold">A warm welcome</p><h1 class="font-serif text-4xl text-forest sm:text-5xl">Appointments</h1><p class="mt-3 text-sm text-stone-500">A considered view of your clinic, all in one place.</p></div>
+      <button id="export-csv" class="hidden self-start rounded-full border border-forest px-5 py-3 text-sm font-semibold text-forest transition hover:bg-forest hover:text-white sm:self-auto"><span aria-hidden="true">↓</span> Export CSV</button>
+    </section>
+
+    <section id="dashboard" class="hidden">
+      <div class="mb-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <article class="rounded-2xl bg-white p-6 soft-shadow"><div class="flex items-center justify-between"><p class="text-xs font-semibold uppercase tracking-[.14em] text-stone-500">Total appointments</p><span class="text-gold">◷</span></div><p id="stat-total" class="mt-4 font-serif text-4xl text-forest">—</p><p class="mt-2 text-xs text-stone-400">All time</p></article>
+        <article class="rounded-2xl bg-white p-6 soft-shadow"><div class="flex items-center justify-between"><p class="text-xs font-semibold uppercase tracking-[.14em] text-stone-500">Today's bookings</p><span class="text-gold">✦</span></div><p id="stat-today" class="mt-4 font-serif text-4xl text-forest">—</p><p class="mt-2 text-xs text-stone-400">Scheduled for today</p></article>
+        <article class="rounded-2xl bg-white p-6 soft-shadow"><div class="flex items-center justify-between"><p class="text-xs font-semibold uppercase tracking-[.14em] text-stone-500">Confirmed</p><span class="text-gold">✓</span></div><p id="stat-confirmed" class="mt-4 font-serif text-4xl text-forest">—</p><p class="mt-2 text-xs text-stone-400">Appointments confirmed</p></article>
+        <article class="rounded-2xl bg-forest p-6 text-white soft-shadow"><div class="flex items-center justify-between"><p class="text-xs font-semibold uppercase tracking-[.14em] text-white/65">Estimated revenue</p><span class="text-[#d2b17b]">$</span></div><p id="stat-revenue" class="mt-4 font-serif text-4xl">$—</p><p class="mt-2 text-xs text-white/50">Non-cancelled appointments</p></article>
+      </div>
+
+      <div class="mb-8 grid gap-4 lg:grid-cols-2">
+        <section class="rounded-2xl bg-white p-5 soft-shadow sm:p-6">
+          <div class="mb-5"><p class="text-[10px] uppercase tracking-[.18em] text-gold">Front desk</p><h2 class="mt-1 font-serif text-2xl text-forest">Quick patient check-in</h2><p class="mt-1 text-xs text-stone-500">Find an appointment by Booking ID, then update it in one click.</p></div>
+          <form id="check-in-form" class="flex gap-2">
+            <label class="sr-only" for="check-in-id">Booking ID</label><input id="check-in-id" required pattern="LUM-[0-9]{4}" maxlength="8" autocomplete="off" placeholder="LUM-4821" class="min-w-0 flex-1 rounded-xl border border-stone-200 px-4 py-3 text-sm uppercase outline-none focus:border-forest">
+            <button type="submit" class="rounded-xl bg-forest px-4 py-3 text-xs font-semibold text-white transition hover:bg-[#24594c]">Find</button>
+          </form>
+          <p id="check-in-error" role="alert" class="mt-3 hidden rounded-xl bg-red-50 px-4 py-3 text-xs text-red-700"></p>
+          <div id="check-in-result" class="mt-4 hidden border border-stone-100 bg-[#fbfaf7] p-4" aria-live="polite">
+            <div class="flex flex-wrap items-start justify-between gap-2"><div><p id="check-in-patient" class="text-sm font-semibold text-forest"></p><p id="check-in-details" class="mt-1 text-xs leading-5 text-stone-500"></p></div><span id="check-in-status" class="rounded-full bg-stone-100 px-3 py-1 text-[10px] font-semibold text-stone-600"></span></div>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <button id="check-in-mark-in" type="button" class="hidden rounded-full bg-forest px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#24594c]">Mark Checked-In</button>
+              <button id="check-in-mark-complete" type="button" class="hidden rounded-full border border-forest px-4 py-2.5 text-xs font-semibold text-forest transition hover:bg-forest hover:text-white">Mark Completed</button>
+            </div>
+          </div>
+        </section>
+        <section class="rounded-2xl bg-white p-5 soft-shadow sm:p-6">
+          <div class="mb-5"><p class="text-[10px] uppercase tracking-[.18em] text-gold">Performance</p><h2 class="mt-1 font-serif text-2xl text-forest">Treatment revenue breakdown</h2><p class="mt-1 text-xs text-stone-500">Estimated revenue by service, excluding cancelled appointments.</p></div>
+          <div id="treatment-revenue-breakdown" class="space-y-4" aria-live="polite"></div>
+        </section>
+      </div>
+
+      <section class="overflow-hidden rounded-2xl bg-white soft-shadow">
+        <div class="flex flex-col gap-4 border-b border-stone-100 p-5 sm:p-6 lg:flex-row lg:items-center lg:justify-between">
+          <div><h2 class="font-serif text-2xl text-forest">Booking register</h2><p id="result-count" class="mt-1 text-xs text-stone-400"></p></div>
+          <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-[minmax(190px,1fr)_150px_150px]">
+            <label class="sr-only" for="search">Search bookings</label><input id="search" type="search" placeholder="Search name, email or ID…" class="rounded-xl border border-stone-200 px-4 py-3 text-sm outline-none focus:border-forest">
+            <label class="sr-only" for="filter-status">Filter by status</label><select id="filter-status" class="rounded-xl border border-stone-200 bg-white px-3 py-3 text-sm outline-none focus:border-forest"><option value="">All statuses</option><option>Pending</option><option>Confirmed</option><option>Checked-In</option><option>Completed</option><option>Cancelled</option></select>
+            <label class="sr-only" for="filter-date">Filter by date</label><input id="filter-date" type="date" class="rounded-xl border border-stone-200 px-3 py-3 text-sm outline-none focus:border-forest">
+          </div>
+        </div>
+        <div id="dashboard-error" role="alert" class="hidden mx-5 mt-5 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700 sm:mx-6"></div>
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[1000px] text-left">
+            <thead class="bg-[#fbfaf7] text-[10px] uppercase tracking-[.15em] text-stone-400"><tr><th class="px-6 py-4 font-semibold">Patient</th><th class="px-4 py-4 font-semibold">Treatment plan</th><th class="px-4 py-4 font-semibold">Clinic</th><th class="px-4 py-4 font-semibold">Date & time</th><th class="px-4 py-4 font-semibold">Status</th><th class="px-4 py-4 text-right font-semibold">Actions</th></tr></thead>
+            <tbody id="booking-rows" class="divide-y divide-stone-100"></tbody>
+          </table>
+        </div>
+        <div id="empty-state" class="hidden px-6 py-16 text-center"><span class="text-3xl text-gold">✧</span><p class="mt-3 font-serif text-xl text-forest">Nothing to see here just yet.</p><p class="mt-2 text-sm text-stone-500">Try another search or filter.</p></div>
+      </section>
+      <p class="mt-5 text-xs text-stone-400">Patient information is confidential. Only authorised clinic staff should access this dashboard.</p>
+    </section>
+  </main>
+
+  <div id="login-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-[#102e27]/70 px-4 py-8 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="login-title">
+    <div class="w-full max-w-md rounded-3xl bg-white p-7 soft-shadow sm:p-9">
+      <a href="/" class="mb-8 inline-flex items-center gap-2 text-sm text-stone-500 hover:text-forest">← <span>Back to clinic</span></a>
+      <div class="mb-6 grid h-12 w-12 place-items-center rounded-full bg-[#f3eee4] font-serif text-2xl text-forest">L</div>
+      <p class="text-xs uppercase tracking-[.2em] text-gold">Private access</p>
+      <h2 id="login-title" class="mt-2 font-serif text-3xl text-forest">Welcome back.</h2>
+      <p class="mt-2 text-sm leading-6 text-stone-500">Enter your clinic password to view appointments.</p>
+      <form id="login-form" class="mt-7">
+        <label for="admin-password" class="text-xs font-semibold text-stone-600">Admin password</label>
+        <input id="admin-password" type="password" autocomplete="current-password" required class="mt-2 w-full rounded-xl border border-stone-200 px-4 py-3.5 text-sm outline-none focus:border-forest focus:ring-2 focus:ring-forest/10" placeholder="Enter password">
+        <p class="mt-3 text-[11px] text-stone-400">Demo Password: admin123</p>
+        <p id="login-error" role="alert" class="mt-4 hidden rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700"></p>
+        <button id="login-submit" type="submit" class="mt-6 w-full rounded-full bg-forest px-5 py-4 text-sm font-semibold text-white transition hover:bg-[#24594c]">Enter dashboard <span aria-hidden="true">→</span></button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const loginModal = document.getElementById('login-modal');
+      const loginForm = document.getElementById('login-form');
+      const loginError = document.getElementById('login-error');
+      const dashboard = document.getElementById('dashboard');
+      const passwordInput = document.getElementById('admin-password');
+      const rows = document.getElementById('booking-rows');
+      const statusOptions = ['Pending', 'Confirmed', 'Checked-In', 'Completed', 'Cancelled'];
+      const treatmentPrices = {
+        'Teeth Whitening': 180,
+        'Invisible Aligners': 450,
+        HydraFacial: 220,
+        'Laser Skin Rejuvenation': 320,
+        'Dental Implants': 450,
+        Consultation: 120
+      };
+      let checkInBookingId = '';
+      let password = sessionStorage.getItem('lumiere_admin_password') || '';
+      let bookings = [];
+
+      function localDate() {
+        const now = new Date();
+        return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      }
+
+      function addText(parent, tag, className, value) {
+        const element = document.createElement(tag);
+        element.className = className;
+        element.textContent = value || '';
+        parent.append(element);
+        return element;
+      }
+
+      function setError(message) {
+        loginError.textContent = message;
+        loginError.classList.remove('hidden');
+      }
+
+      async function loadBookings() {
+        const response = await fetch('/api/admin/bookings', { headers: { 'x-admin-password': password } });
+        const data = await response.json();
+        if (response.status === 401) {
+          sessionStorage.removeItem('lumiere_admin_password');
+          password = '';
+          dashboard.classList.add('hidden');
+          document.getElementById('export-csv').classList.add('hidden');
+          document.getElementById('logout').classList.add('hidden');
+          loginModal.classList.remove('hidden');
+          setError('Your session could not be verified. Please sign in again.');
+          throw new Error('Invalid admin password.');
+        }
+        if (!response.ok) throw new Error(data.error || 'Unable to load appointments.');
+        bookings = data.bookings;
+        document.getElementById('stat-total').textContent = String(data.stats.total);
+        document.getElementById('stat-today').textContent = String(bookings.filter((booking) => booking.date === localDate() && booking.status !== 'Cancelled').length);
+        document.getElementById('stat-confirmed').textContent = String(data.stats.confirmed);
+        document.getElementById('stat-revenue').textContent = `$${Number(data.stats.estimatedRevenue).toLocaleString('en-US')}`;
+        loginModal.classList.add('hidden');
+        dashboard.classList.remove('hidden');
+        document.getElementById('export-csv').classList.remove('hidden');
+        document.getElementById('logout').classList.remove('hidden');
+        renderBookings();
+        renderTreatmentRevenue();
+        renderQuickCheckIn();
+      }
+
+      function filteredBookings() {
+        const query = document.getElementById('search').value.trim().toLowerCase();
+        const status = document.getElementById('filter-status').value;
+        const date = document.getElementById('filter-date').value;
+        return bookings.filter((booking) => {
+          const matchesQuery = !query || [booking.name, booking.email, booking.phone, booking.id, booking.treatment, booking.location]
+            .some((value) => String(value || '').toLowerCase().includes(query));
+          return matchesQuery && (!status || booking.status === status) && (!date || booking.date === date);
+        });
+      }
+
+      function renderBookings() {
+        rows.replaceChildren();
+        const filtered = filteredBookings();
+        document.getElementById('result-count').textContent = `${filtered.length} ${filtered.length === 1 ? 'appointment' : 'appointments'}`;
+        document.getElementById('empty-state').classList.toggle('hidden', filtered.length !== 0);
+        filtered.forEach((booking) => {
+          const row = document.createElement('tr');
+          row.className = 'transition hover:bg-[#fbfaf7]';
+          const patientCell = document.createElement('td');
+          patientCell.className = 'px-6 py-4';
+          addText(patientCell, 'p', 'text-sm font-semibold text-forest', booking.name);
+          addText(patientCell, 'p', 'mt-1 text-xs text-stone-400', booking.email);
+          addText(patientCell, 'p', 'mt-1 text-xs text-stone-400', `${booking.phone} · ${booking.id}`);
+          row.append(patientCell);
+          const treatmentCell = document.createElement('td');
+          treatmentCell.className = 'px-4 py-4 text-sm text-stone-600';
+          treatmentCell.textContent = Array.isArray(booking.treatments)
+            ? booking.treatments.join(', ')
+            : booking.treatment;
+          row.append(treatmentCell);
+          const clinicCell = document.createElement('td');
+          clinicCell.className = 'px-4 py-4 text-xs text-stone-500';
+          clinicCell.textContent = booking.location || 'Not recorded';
+          row.append(clinicCell);
+          const dateCell = document.createElement('td');
+          dateCell.className = 'px-4 py-4';
+          addText(dateCell, 'p', 'text-sm font-medium text-stone-700', booking.date);
+          addText(dateCell, 'p', 'mt-1 text-xs text-stone-400', booking.time);
+          row.append(dateCell);
+          const statusCell = document.createElement('td');
+          statusCell.className = 'px-4 py-4';
+          const select = document.createElement('select');
+          select.className = `rounded-full border px-3 py-2 text-xs font-semibold outline-none focus:ring-2 focus:ring-forest/10 ${booking.status === 'Confirmed' ? 'border-emerald-100 bg-emerald-50 text-emerald-800' : booking.status === 'Checked-In' ? 'border-teal-100 bg-teal-50 text-teal-800' : booking.status === 'Completed' ? 'border-blue-100 bg-blue-50 text-blue-800' : booking.status === 'Cancelled' ? 'border-stone-200 bg-stone-100 text-stone-500' : 'border-amber-100 bg-amber-50 text-amber-800'}`;
+          statusOptions.forEach((status) => {
+            const option = document.createElement('option');
+            option.value = status;
+            option.textContent = status;
+            option.selected = status === booking.status;
+            select.append(option);
+          });
+          select.addEventListener('change', () => updateStatus(booking.id, select.value, select));
+          statusCell.append(select);
+          row.append(statusCell);
+          const actions = document.createElement('td');
+          actions.className = 'px-4 py-4 text-right';
+          const deleteButton = document.createElement('button');
+          deleteButton.type = 'button';
+          deleteButton.textContent = 'Delete';
+          deleteButton.className = 'rounded-full px-3 py-2 text-xs font-semibold text-red-600 transition hover:bg-red-50';
+          deleteButton.setAttribute('aria-label', `Delete booking ${booking.id}`);
+          deleteButton.addEventListener('click', () => deleteBooking(booking.id, deleteButton));
+          actions.append(deleteButton);
+          row.append(actions);
+          rows.append(row);
+        });
+      }
+
+      function bookingTreatments(booking) {
+        return Array.isArray(booking.treatments) && booking.treatments.length
+          ? booking.treatments
+          : [booking.treatment];
+      }
+
+      function renderTreatmentRevenue() {
+        const totals = Object.fromEntries(Object.keys(treatmentPrices).map((name) => [name, 0]));
+        let expressRevenue = 0;
+        bookings.filter((booking) => booking.status !== 'Cancelled').forEach((booking) => {
+          bookingTreatments(booking).forEach((treatment) => {
+            if (Object.hasOwn(totals, treatment)) totals[treatment] += treatmentPrices[treatment];
+          });
+          expressRevenue += Number.isFinite(booking.expressFee)
+            ? booking.expressFee
+            : booking.priority === 'Express Same-Day' ? 50 : 0;
+        });
+        if (expressRevenue) totals['Express Same-Day priority'] = expressRevenue;
+        const entries = Object.entries(totals).sort((a, b) => b[1] - a[1]);
+        const maxRevenue = Math.max(1, ...entries.map(([, revenue]) => revenue));
+        const container = document.getElementById('treatment-revenue-breakdown');
+        container.replaceChildren();
+        entries.forEach(([name, revenue]) => {
+          const item = document.createElement('div');
+          const heading = document.createElement('div');
+          heading.className = 'mb-1.5 flex items-center justify-between gap-3 text-xs';
+          addText(heading, 'span', 'font-medium text-stone-600', name);
+          addText(heading, 'span', 'font-semibold text-forest', `$${revenue.toLocaleString('en-US')}`);
+          item.append(heading);
+          const track = document.createElement('div');
+          track.className = 'h-2 overflow-hidden rounded-full bg-stone-100';
+          const bar = document.createElement('div');
+          bar.className = 'h-full rounded-full bg-forest transition-all';
+          bar.style.width = `${Math.round((revenue / maxRevenue) * 100)}%`;
+          track.append(bar);
+          item.append(track);
+          container.append(item);
+        });
+      }
+
+      function renderQuickCheckIn() {
+        const result = document.getElementById('check-in-result');
+        const booking = bookings.find((item) => item.id === checkInBookingId);
+        const checkInButton = document.getElementById('check-in-mark-in');
+        const completeButton = document.getElementById('check-in-mark-complete');
+        if (!booking) {
+          result.classList.add('hidden');
+          checkInButton.classList.add('hidden');
+          completeButton.classList.add('hidden');
+          return;
+        }
+        document.getElementById('check-in-patient').textContent = booking.name;
+        document.getElementById('check-in-details').textContent =
+          `${booking.id} · ${bookingTreatments(booking).join(', ')} · ${booking.date} ${booking.time} · ${booking.location || 'Location not recorded'}`;
+        document.getElementById('check-in-status').textContent = booking.status;
+        const canUpdate = !['Cancelled', 'Completed'].includes(booking.status);
+        checkInButton.classList.toggle('hidden', !canUpdate || booking.status === 'Checked-In');
+        completeButton.classList.toggle('hidden', !canUpdate);
+        result.classList.remove('hidden');
+      }
+
+      async function updateStatus(id, status, select) {
+        select.disabled = true;
+        try {
+          const response = await fetch(`/api/admin/bookings/${encodeURIComponent(id)}`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json', 'x-admin-password': password },
+            body: JSON.stringify({ status })
+          });
+          const data = await response.json();
+          if (!response.ok) throw new Error(data.error || 'Could not update booking.');
+          await loadBookings();
+        } catch (error) {
+          const message = document.getElementById('dashboard-error');
+          message.textContent = error.message;
+          message.classList.remove('hidden');
+          await loadBookings().catch(() => {});
+        } finally {
+          select.disabled = false;
+        }
+      }
+
+      async function deleteBooking(id, button) {
+        if (!window.confirm(`Permanently delete booking ${id}?`)) return;
+        button.disabled = true;
+        try {
+          const response = await fetch(`/api/admin/bookings/${encodeURIComponent(id)}`, {
+            method: 'DELETE',
+            headers: { 'x-admin-password': password }
+          });
+          const data = await response.json();
+          if (!response.ok) throw new Error(data.error || 'Could not delete booking.');
+          document.getElementById('dashboard-error').classList.add('hidden');
+          await loadBookings();
+        } catch (error) {
+          const message = document.getElementById('dashboard-error');
+          message.textContent = error.message;
+          message.classList.remove('hidden');
+          button.disabled = false;
+        }
+      }
+
+      function csvCell(value) {
+        return `"${String(value ?? '').replace(/"/g, '""')}"`;
+      }
+
+      function exportCsv() {
+        const headers = ['Booking ID', 'Name', 'Phone', 'Email', 'Treatments', 'Clinic', 'Priority', 'Estimated Total USD', 'Date', 'Time', 'Status', 'Created At'];
+        const lines = [headers, ...bookings.map((booking) => [
+          booking.id,
+          booking.name,
+          booking.phone,
+          booking.email,
+          bookingTreatments(booking).join(', '),
+          booking.location || 'Not recorded',
+          booking.priority || 'Standard',
+          bookingTreatments(booking).reduce((sum, treatment) => sum + (treatmentPrices[treatment] || 0), 0) +
+            (Number.isFinite(booking.expressFee) ? booking.expressFee : booking.priority === 'Express Same-Day' ? 50 : 0),
+          booking.date,
+          booking.time,
+          booking.status,
+          booking.createdAt
+        ])].map((line) => line.map(csvCell).join(','));
+        const blob = new Blob([`\uFEFF${lines.join('\r\n')}`], { type: 'text/csv;charset=utf-8' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `lumiere-bookings-${localDate()}.csv`;
+        link.click();
+        URL.revokeObjectURL(link.href);
+      }
+
+      loginForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        loginError.classList.add('hidden');
+        password = passwordInput.value;
+        try {
+          await loadBookings();
+          sessionStorage.setItem('lumiere_admin_password', password);
+          passwordInput.value = '';
+        } catch (error) {
+          if (error.message !== 'Invalid admin password.') setError(error.message);
+          else passwordInput.focus();
+        }
+      });
+
+      document.getElementById('logout').addEventListener('click', () => {
+        sessionStorage.removeItem('lumiere_admin_password');
+        password = '';
+        bookings = [];
+        dashboard.classList.add('hidden');
+        document.getElementById('export-csv').classList.add('hidden');
+        document.getElementById('logout').classList.add('hidden');
+        loginModal.classList.remove('hidden');
+        loginError.classList.add('hidden');
+        passwordInput.focus();
+      });
+      document.getElementById('export-csv').addEventListener('click', exportCsv);
+      ['search', 'filter-status', 'filter-date'].forEach((id) => document.getElementById(id).addEventListener('input', renderBookings));
+      document.getElementById('check-in-form').addEventListener('submit', (event) => {
+        event.preventDefault();
+        const error = document.getElementById('check-in-error');
+        error.classList.add('hidden');
+        checkInBookingId = document.getElementById('check-in-id').value.trim().toUpperCase();
+        document.getElementById('check-in-id').value = checkInBookingId;
+        if (!bookings.some((booking) => booking.id === checkInBookingId)) {
+          document.getElementById('check-in-result').classList.add('hidden');
+          error.textContent = 'No appointment found for that Booking ID.';
+          error.classList.remove('hidden');
+          return;
+        }
+        renderQuickCheckIn();
+      });
+      document.getElementById('check-in-mark-in').addEventListener('click', (event) => {
+        updateStatus(checkInBookingId, 'Checked-In', event.currentTarget);
+      });
+      document.getElementById('check-in-mark-complete').addEventListener('click', (event) => {
+        updateStatus(checkInBookingId, 'Completed', event.currentTarget);
+      });
+
+      if (password) {
+        loadBookings().catch((error) => {
+          if (error.message !== 'Invalid admin password.') setError(error.message);
+        });
+      } else {
+        window.setTimeout(() => passwordInput.focus(), 50);
+      }
+    })();
+  </script>
+</body>
+</html>

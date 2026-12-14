@@ -1,0 +1,55 @@
+[
+  {
+    "id": "LUM-7926",
+    "name": "df",
+    "phone": "+923347037031",
+    "email": "moosaraza2200@gmail.com",
+    "treatment": "Teeth Whitening, Laser Skin Rejuvenation",
+    "treatments": [
+      "Teeth Whitening",
+      "Laser Skin Rejuvenation"
+    ],
+    "date": "2026-12-14",
+    "time": "10:00 AM",
+    "location": "Dubai",
+    "priority": "Express Same-Day",
+    "expressFee": 50,
+    "estimatedChairMinutes": 105,
+    "notes": "Care plan request: Teeth Whitening, Laser Skin Rejuvenation. Priority: Standard. Estimated chair time: 1 hr 45 min. Recommended follow-up: Whitening: review if sensitivity persists; Laser: interval set after skin assessment. Indicative only; please confirm after clinical assessment.",
+    "status": "Pending",
+    "createdAt": "2026-12-14T00:12:42.657Z"
+  },
+  {
+    "id": "LUM-4821",
+    "name": "Amelia Hart",
+    "phone": "+1 555 019 2834",
+    "email": "amelia.hart@example.com",
+    "treatment": "Teeth Whitening",
+    "date": "2026-12-13",
+    "time": "10:00 AM",
+    "status": "Confirmed",
+    "createdAt": "2026-12-13T17:11:27.384Z"
+  },
+  {
+    "id": "LUM-4822",
+    "name": "Oliver James",
+    "phone": "+44 7700 900123",
+    "email": "oliver.james@example.com",
+    "treatment": "Invisible Aligners",
+    "date": "2026-12-14",
+    "time": "02:00 PM",
+    "status": "Pending",
+    "createdAt": "2026-12-13T17:11:27.385Z"
+  },
+  {
+    "id": "LUM-4823",
+    "name": "Sofia Bennett",
+    "phone": "+971 50 123 4567",
+    "email": "sofia.bennett@example.com",
+    "treatment": "HydraFacial",
+    "date": "2026-12-15",
+    "time": "11:30 AM",
+    "status": "Completed",
+    "createdAt": "2026-12-13T17:11:27.385Z"
+  }
+]

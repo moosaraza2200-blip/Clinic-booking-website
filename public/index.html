@@ -1,0 +1,1074 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="description" content="A considered approach to exceptional dentistry and aesthetics. Discover Lumière Dental & Aesthetic Clinic in Dubai and London.">
+  <title>Lumière Dental & Aesthetic Clinic | A little more luminous</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { porcelain: '#FFFFFF', warmstone: '#F5F2EB', forest: '#0F2922', gold: '#C29B52', ink: '#18181B' }, fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'], serif: ['Cormorant Garamond', 'serif'] } } } };
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root { --porcelain: #FFFFFF; --warm-stone: #F5F2EB; --forest: #0F2922; --charcoal: #18181B; --champagne: #C29B52; --hairline: #E7E2D8; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--porcelain); color: var(--charcoal); }
+    .hero-frame, .photo-frame { position: relative; overflow: hidden; background: linear-gradient(145deg, var(--warm-stone), var(--hairline) 52%, #D8D1C5); }
+    .hero-frame img, .photo-frame img { display: block; height: 100%; width: 100%; object-fit: cover; filter: sepia(.08) contrast(1.03); }
+    .photo-frame img { object-position: top center; }
+    .hero-frame img.image-failed, .photo-frame img.image-failed { opacity: 0; }
+    .soft-shadow { box-shadow: 0 12px 32px rgba(24,24,27,.06); }
+    .hairline { border-color: var(--hairline); }
+    .slot-button:disabled { cursor: not-allowed; text-decoration: line-through; }
+    .status-dot { background: var(--forest); }
+    .faq-item { border-color: var(--hairline); }
+    .faq-item[open] .faq-chevron { transform: rotate(180deg); }
+    .assistant-panel { position: fixed; z-index: 60; display: flex; width: min(390px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); flex-direction: column; overflow: hidden; border: 1px solid var(--hairline); border-radius: 8px; background: var(--porcelain); box-shadow: 0 14px 40px rgba(24,24,27,.14); animation: drawer-in .18s ease-out both; }
+    .assistant-panel[hidden] { display: none; }
+    .concierge-widget { position: fixed; z-index: 50; right: 24px; bottom: 24px; display: flex; height: 52px; max-height: 52px; align-items: center; border: 1px solid var(--hairline); border-radius: 999px; background: rgba(255,255,255,.97); box-shadow: 0 8px 26px rgba(24,24,27,.12); }
+    .concierge-toggle { display: flex; height: 50px; align-items: center; gap: 10px; border: 0; border-radius: 999px 0 0 999px; background: transparent; padding: 0 12px 0 7px; color: var(--charcoal); cursor: pointer; }
+    .concierge-toggle:hover { background: rgba(194,155,82,.08); }
+    .concierge-mark { display: grid; height: 36px; width: 36px; place-items: center; border: 1px solid rgba(194,155,82,.56); border-radius: 999px; color: #8D703C; font-family: 'Cormorant Garamond', serif; font-size: 16px; font-weight: 600; letter-spacing: -.05em; }
+    .concierge-label { font-size: 11px; font-weight: 600; letter-spacing: .01em; white-space: nowrap; }
+    .concierge-status { display: flex; align-items: center; gap: 5px; color: #62625f; font-size: 9px; }
+    .concierge-grip { display: grid; height: 50px; width: 34px; place-items: center; border: 0; border-left: 1px solid var(--hairline); border-radius: 0 999px 999px 0; background: transparent; color: #8d887e; font-size: 15px; letter-spacing: -3px; cursor: grab; touch-action: none; user-select: none; }
+    .concierge-grip:active { cursor: grabbing; }
+    .assistant-message { width: fit-content; max-width: 88%; border: 1px solid var(--hairline); border-radius: 3px 12px 12px 12px; background: #fff; padding: 11px 13px; color: #414147; font-size: 12px; line-height: 1.65; }
+    .assistant-message.user { margin-left: auto; border-color: #C29B52; border-radius: 12px 3px 12px 12px; background: #F5F2EB; color: var(--charcoal); }
+    .assistant-suggestion { border: 1px solid var(--hairline); border-radius: 3px; background: transparent; padding: 7px 10px; color: #52525a; font-size: 10px; transition: border-color .15s ease, background .15s ease; }
+    .assistant-suggestion:hover:not(:disabled) { border-color: var(--champagne); background: #F5F2EB; }
+    .assistant-suggestion:disabled { cursor: not-allowed; opacity: .48; }
+    .assistant-chat-scroll { scrollbar-color: #C29B52 transparent; scrollbar-width: thin; }
+    @keyframes drawer-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 520px) {
+      .concierge-widget { right: 14px; bottom: 14px; }
+      .assistant-panel { width: calc(100vw - 24px); }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body class="font-sans text-ink antialiased">
+  <header class="sticky top-0 z-40 border-b border-[#E7E2D8] bg-porcelain">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Main navigation">
+      <a href="#" class="flex items-center gap-3" aria-label="Lumière Clinic home">
+        <span class="grid h-10 w-10 place-items-center rounded-full border border-gold text-xl font-serif text-forest">L</span>
+        <span class="leading-tight"><span class="block font-serif text-2xl tracking-wide text-forest">Lumière</span><span class="block text-[8px] uppercase tracking-[.22em] text-stone-500">Dental & Aesthetic Clinic</span></span>
+      </a>
+      <div class="hidden items-center gap-8 text-sm text-stone-600 md:flex">
+        <a class="transition hover:text-forest" href="#treatments">Treatments</a>
+        <a class="transition hover:text-forest" href="#team">Our specialists</a>
+        <a class="transition hover:text-forest" href="#standards">Patient reviews</a>
+      </div>
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="manage-booking-open" type="button" aria-label="Manage booking" class="px-2 py-3 text-[10px] font-semibold text-forest transition hover:text-gold sm:text-xs">Manage<span class="hidden sm:inline"> Booking</span></button>
+        <a href="#booking" class="inline-flex items-center gap-2 bg-[#0F2922] px-3 py-3 text-[10px] font-semibold tracking-wide text-white transition hover:bg-[#183A30] sm:px-4 sm:text-xs">Book Appointment <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="bg-porcelain">
+      <div class="mx-auto grid max-w-7xl items-center gap-8 px-5 py-10 sm:py-14 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-8">
+        <div class="py-2 lg:col-span-5">
+          <p class="mb-7 flex items-center gap-3 text-[10px] uppercase tracking-[.24em] text-[#8D703C]"><span class="h-px w-8 bg-gold"></span> London · Dubai</p>
+          <h1 class="max-w-xl font-serif text-5xl leading-[.98] tracking-[-.025em] text-forest sm:text-6xl lg:text-[68px]">A considered approach to <em class="font-normal text-[#8D703C]">feeling well.</em></h1>
+          <p class="mt-7 max-w-lg text-sm leading-7 text-[#59585a] sm:text-base">Private dentistry and aesthetic medicine, delivered with discretion, clarity, and time to listen. Thoughtful care in the heart of Harley Street and DIFC.</p>
+          <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <a href="#booking" class="inline-flex items-center gap-3 border border-[#0F2922] bg-[#0F2922] px-5 py-3.5 text-xs font-semibold text-white transition hover:border-[#183A30] hover:bg-[#183A30]">Arrange a consultation <span aria-hidden="true">↗</span></a>
+            <a href="#treatments" class="border-b border-[#C29B52] py-2 text-xs font-semibold text-forest hover:border-gold">Explore our care</a>
+          </div>
+          <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 border-t border-[#E7E2D8] pt-5">
+            <div><p class="font-serif text-2xl text-forest">4.9<span class="ml-1 text-sm text-gold">★</span></p><p class="mt-1 text-[9px] uppercase tracking-[.16em] text-stone-500">Google rating</p></div>
+            <div class="h-9 w-px bg-[#E7E2D8]"></div>
+            <div><p class="font-serif text-2xl text-forest">2,500<span class="text-gold">+</span></p><p class="mt-1 text-[9px] uppercase tracking-[.16em] text-stone-500">Patients welcomed</p></div>
+            <div class="h-9 w-px bg-[#E7E2D8]"></div>
+            <div role="status"><p class="flex items-center gap-2 text-xs font-semibold text-forest"><span class="status-dot h-2 w-2 rounded-full"></span>Clinic Open</p><p class="mt-1 text-[9px] uppercase tracking-[.16em] text-stone-500">Same-day enquiries</p></div>
+          </div>
+        </div>
+        <figure class="m-0 lg:col-span-7">
+          <div class="hero-frame h-[320px] border border-[#E7E2D8] p-1.5 sm:h-[440px] lg:h-[540px]">
+            <img class="h-full w-full object-cover object-center" src="https://images.unsplash.com/photo-1765371514331-9d4e3228eed9?auto=format&fit=crop&w=1600&h=1000&q=85" alt="Warm modern aesthetic clinic interior with natural wood and pale stone finishes" fetchpriority="high">
+            <div class="pointer-events-none absolute inset-1.5 bg-gradient-to-t from-[#0F2922]/35 via-transparent to-white/10"></div>
+            <p class="absolute bottom-6 left-6 m-0 text-[9px] uppercase tracking-[.2em] text-white">Lumière · A quieter kind of care</p>
+          </div>
+          <figcaption class="mt-3 flex justify-between text-[9px] uppercase tracking-[.16em] text-stone-500"><span>Harley Street, London</span><span>DIFC, Dubai</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="treatments" class="mx-auto max-w-7xl px-5 py-24 lg:px-8 lg:py-28">
+      <div class="mb-14 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+        <div><p class="mb-3 text-[10px] uppercase tracking-[.24em] text-[#8D703C]">Clinical services · transparent starting fees</p><h2 class="font-serif text-5xl leading-none text-forest sm:text-6xl">Care, with intention.</h2></div>
+        <p class="max-w-md text-sm leading-6 text-stone-600">Clear conversations, considered treatment plans, and transparent starting fees. Your clinician will confirm a personal estimate before care begins.</p>
+      </div>
+      <div class="grid gap-4 md:grid-cols-2">
+        <article class="border border-[#E7E2D8] bg-white p-6 shadow-[0_8px_24px_rgba(15,41,34,.05)]"><div class="flex items-start justify-between gap-4"><div><p class="text-[9px] uppercase tracking-[.18em] text-stone-500">01 · Dentistry</p><h3 class="mt-2 font-serif text-3xl text-forest">Teeth Whitening</h3></div><p class="pt-1 text-xs text-stone-600">From $180</p></div><p class="mt-3 max-w-md text-xs leading-6 text-stone-600">Clinician-led whitening with a suitability review and guidance on sensitivity.</p><a class="mt-4 inline-block text-[10px] font-semibold uppercase tracking-[.12em] text-forest" href="#booking" data-treatment="Teeth Whitening">Request details <span aria-hidden="true">↗</span></a></article>
+        <article class="border border-[#E7E2D8] bg-white p-6 shadow-[0_8px_24px_rgba(15,41,34,.05)]"><div class="flex items-start justify-between gap-4"><div><p class="text-[9px] uppercase tracking-[.18em] text-stone-500">02 · Dentistry</p><h3 class="mt-2 font-serif text-3xl text-forest">Invisible Aligners</h3></div><p class="pt-1 text-xs text-stone-600">From $450</p></div><p class="mt-3 max-w-md text-xs leading-6 text-stone-600">A discreet orthodontic option, planned around your teeth, bite, and goals.</p><a class="mt-4 inline-block text-[10px] font-semibold uppercase tracking-[.12em] text-forest" href="#booking" data-treatment="Invisible Aligners">Request details <span aria-hidden="true">↗</span></a></article>
+        <article class="border border-[#E7E2D8] bg-white p-6 shadow-[0_8px_24px_rgba(15,41,34,.05)]"><div class="flex items-start justify-between gap-4"><div><p class="text-[9px] uppercase tracking-[.18em] text-stone-500">03 · Skin</p><h3 class="mt-2 font-serif text-3xl text-forest">HydraFacial</h3></div><p class="pt-1 text-xs text-stone-600">From $220</p></div><p class="mt-3 max-w-md text-xs leading-6 text-stone-600">A tailored facial treatment for a refreshed, hydrated-looking complexion.</p><a class="mt-4 inline-block text-[10px] font-semibold uppercase tracking-[.12em] text-forest" href="#booking" data-treatment="HydraFacial">Request details <span aria-hidden="true">↗</span></a></article>
+        <article class="border border-[#E7E2D8] bg-white p-6 shadow-[0_8px_24px_rgba(15,41,34,.05)]"><div class="flex items-start justify-between gap-4"><div><p class="text-[9px] uppercase tracking-[.18em] text-stone-500">04 · Skin</p><h3 class="mt-2 font-serif text-3xl text-forest">Laser Skin Rejuvenation</h3></div><p class="pt-1 text-xs text-stone-600">From $320</p></div><p class="mt-3 max-w-md text-xs leading-6 text-stone-600">A consultation-led approach to tone, texture, and individual skin concerns.</p><a class="mt-4 inline-block text-[10px] font-semibold uppercase tracking-[.12em] text-forest" href="#booking" data-treatment="Laser Skin Rejuvenation">Request details <span aria-hidden="true">↗</span></a></article>
+        <article class="border border-[#E7E2D8] bg-white p-6 shadow-[0_8px_24px_rgba(15,41,34,.05)]"><div class="flex items-start justify-between gap-4"><div><p class="text-[9px] uppercase tracking-[.18em] text-stone-500">05 · Dentistry</p><h3 class="mt-2 font-serif text-3xl text-forest">Dental Implants</h3></div><p class="pt-1 text-xs text-stone-600">From $450</p></div><p class="mt-3 max-w-md text-xs leading-6 text-stone-600">Restorative care begins with a detailed assessment and personalised options.</p><a class="mt-4 inline-block text-[10px] font-semibold uppercase tracking-[.12em] text-forest" href="#booking" data-treatment="Dental Implants">Request details <span aria-hidden="true">↗</span></a></article>
+        <article class="border border-[#E7E2D8] bg-white p-6 shadow-[0_8px_24px_rgba(15,41,34,.05)]"><div class="flex items-start justify-between gap-4"><div><p class="text-[9px] uppercase tracking-[.18em] text-stone-500">06 · First visit</p><h3 class="mt-2 font-serif text-3xl text-forest">Consultation</h3></div><p class="pt-1 text-xs text-stone-600">From $120</p></div><p class="mt-3 max-w-md text-xs leading-6 text-stone-600">Time to discuss your priorities, meet your clinician, and understand next steps.</p><a class="mt-4 inline-block text-[10px] font-semibold uppercase tracking-[.12em] text-forest" href="#booking" data-treatment="Consultation">Book a first visit <span aria-hidden="true">↗</span></a></article>
+      </div>
+      <p class="mt-3 border-t border-[#E7E2D8] pt-4 text-[10px] leading-5 text-stone-500">Fees shown in USD are starting prices, not a treatment quote. A written estimate is shared after assessment and before care begins.</p>
+    </section>
+
+    <section id="care-plan" class="border-y border-[#E7E2D8] bg-warmstone py-24 lg:py-28">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="mb-12 max-w-3xl">
+          <p class="mb-3 text-[10px] uppercase tracking-[.24em] text-[#8D703C]">A bespoke starting point</p>
+          <h2 class="font-serif text-5xl leading-none text-forest sm:text-6xl">Build your care plan.</h2>
+          <p class="mt-5 max-w-2xl text-sm leading-7 text-stone-600">Combine services and compare an indicative investment before you book. Your clinician will confirm suitability, timing, and fees with you.</p>
+        </div>
+        <div class="grid gap-8 lg:grid-cols-[1.3fr_.7fr]">
+          <div class="grid gap-3 sm:grid-cols-2">
+            <label class="flex cursor-pointer items-center justify-between gap-4 border border-[#E7E2D8] bg-white p-4 transition hover:border-gold">
+              <span class="flex items-center gap-3"><input class="care-plan-treatment accent-[#0F2922]" type="checkbox" value="Teeth Whitening"><span class="text-sm font-medium text-forest">Teeth Whitening</span></span><span class="text-xs text-stone-500">$180</span>
+            </label>
+            <label class="flex cursor-pointer items-center justify-between gap-4 border border-[#E7E2D8] bg-white p-4 transition hover:border-gold">
+              <span class="flex items-center gap-3"><input class="care-plan-treatment accent-[#0F2922]" type="checkbox" value="Invisible Aligners"><span class="text-sm font-medium text-forest">Invisible Aligners</span></span><span class="text-xs text-stone-500">$450</span>
+            </label>
+            <label class="flex cursor-pointer items-center justify-between gap-4 border border-[#E7E2D8] bg-white p-4 transition hover:border-gold">
+              <span class="flex items-center gap-3"><input class="care-plan-treatment accent-[#0F2922]" type="checkbox" value="HydraFacial"><span class="text-sm font-medium text-forest">HydraFacial</span></span><span class="text-xs text-stone-500">$220</span>
+            </label>
+            <label class="flex cursor-pointer items-center justify-between gap-4 border border-[#E7E2D8] bg-white p-4 transition hover:border-gold">
+              <span class="flex items-center gap-3"><input class="care-plan-treatment accent-[#0F2922]" type="checkbox" value="Laser Skin Rejuvenation"><span class="text-sm font-medium text-forest">Laser Rejuvenation</span></span><span class="text-xs text-stone-500">$320</span>
+            </label>
+            <label class="flex cursor-pointer items-center justify-between gap-4 border border-[#E7E2D8] bg-white p-4 transition hover:border-gold">
+              <span class="flex items-center gap-3"><input class="care-plan-treatment accent-[#0F2922]" type="checkbox" value="Dental Implants"><span class="text-sm font-medium text-forest">Dental Implants</span></span><span class="text-xs text-stone-500">$450</span>
+            </label>
+            <label class="flex cursor-pointer items-center justify-between gap-4 border border-[#E7E2D8] bg-white p-4 transition hover:border-gold">
+              <span class="flex items-center gap-3"><input class="care-plan-treatment accent-[#0F2922]" type="checkbox" value="Consultation"><span class="text-sm font-medium text-forest">First Consultation</span></span><span class="text-xs text-stone-500">$120</span>
+            </label>
+            <fieldset class="border border-[#E7E2D8] bg-white p-4 sm:col-span-2">
+              <legend class="px-1 text-[10px] font-semibold uppercase tracking-[.16em] text-stone-500">Appointment priority</legend>
+              <div class="grid gap-3 sm:grid-cols-2">
+                <label class="flex cursor-pointer items-center gap-3 border border-[#E7E2D8] p-3"><input type="radio" name="plan-priority" value="Standard" checked class="accent-[#0F2922]"><span><span class="block text-xs font-semibold text-forest">Standard</span><span class="mt-1 block text-[10px] text-stone-500">Listed treatment prices</span></span></label>
+                <label class="flex cursor-pointer items-center gap-3 border border-[#E7E2D8] p-3"><input type="radio" name="plan-priority" value="Express Same-Day" class="accent-[#0F2922]"><span><span class="block text-xs font-semibold text-forest">Express Same-Day · +$50</span><span class="mt-1 block text-[10px] text-stone-500">Today only; subject to availability</span></span></label>
+              </div>
+            </fieldset>
+          </div>
+          <aside class="flex flex-col border border-[#D8D1C5] bg-white p-6 sm:p-8">
+            <p class="text-[10px] uppercase tracking-[.18em] text-[#8D703C]">Your estimate</p>
+            <div class="mt-5 border-b border-[#E7E2D8] pb-5"><p class="text-[10px] uppercase tracking-[.14em] text-stone-500">Total investment · USD</p><p id="plan-total" class="mt-2 font-serif text-5xl text-forest">$0</p></div>
+            <div class="grid gap-5 py-5 sm:grid-cols-2 lg:grid-cols-1">
+              <div><p class="text-[10px] uppercase tracking-[.14em] text-stone-500">Estimated chair time</p><p id="plan-chair-time" class="mt-1 text-sm font-semibold text-forest">Select a treatment</p></div>
+              <div><p class="text-[10px] uppercase tracking-[.14em] text-stone-500">Recommended follow-up</p><p id="plan-follow-up" class="mt-1 text-xs leading-5 text-stone-600">Discussed after clinical assessment</p></div>
+            </div>
+            <p id="plan-selection-error" role="alert" class="mb-3 hidden text-xs text-red-700">Choose at least one treatment to lock in a plan.</p>
+            <button id="lock-care-plan" type="button" class="mt-auto bg-[#0F2922] px-5 py-4 text-xs font-semibold text-white transition hover:bg-[#183A30]">Lock In This Care Plan <span aria-hidden="true">→</span></button>
+            <p class="mt-3 text-[10px] leading-5 text-stone-400">Indicative estimate only. A clinician confirms your personal plan and follow-up.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="team" class="border-y border-[#E7E2D8] bg-porcelain py-24 lg:py-28">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="mb-14 max-w-2xl"><p class="mb-3 text-[10px] uppercase tracking-[.24em] text-[#8D703C]">Care, led by people</p><h2 class="font-serif text-5xl leading-none text-forest sm:text-6xl">Meet your clinicians.</h2><p class="mt-5 max-w-xl text-sm leading-7 text-stone-600">Expert hands, clear explanations, and care that begins with listening. Ask our team about a clinician’s professional registration and experience when arranging your visit.</p></div>
+        <div class="grid gap-9 md:grid-cols-3 md:gap-7">
+          <article class="rounded-2xl border border-[#E7E2D8] bg-white p-3 shadow-[0_8px_24px_rgba(15,41,34,.07)]"><div class="photo-frame aspect-[4/5] overflow-hidden rounded-xl"><img class="h-full w-full object-cover object-top" src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&crop=faces&w=900&h=1125&q=85" alt="Studio portrait of Dr. Maya Laurent in professional medical attire" loading="lazy"></div><div class="px-2 pb-2 pt-5"><p class="text-[9px] uppercase tracking-[.18em] text-[#8D703C]">Cosmetic dentistry</p><h3 class="mt-2 font-serif text-3xl text-forest">Dr. Maya Laurent</h3><p class="mt-3 text-xs leading-6 text-stone-600">A considered approach to smile design, with an emphasis on natural-looking outcomes and patient comfort.</p><p class="mt-4 border-t border-[#E7E2D8] pt-3 text-[9px] uppercase tracking-[.12em] text-stone-500">Consultation · Planning · Aftercare</p></div></article>
+          <article class="rounded-2xl border border-[#E7E2D8] bg-white p-3 shadow-[0_8px_24px_rgba(15,41,34,.07)]"><div class="photo-frame aspect-[4/5] overflow-hidden rounded-xl"><img class="h-full w-full object-cover object-top" src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&crop=faces&w=900&h=1125&q=85" alt="Studio portrait of Dr. Adam Cole in professional medical attire" loading="lazy"></div><div class="px-2 pb-2 pt-5"><p class="text-[9px] uppercase tracking-[.18em] text-[#8D703C]">Restorative dentistry</p><h3 class="mt-2 font-serif text-3xl text-forest">Dr. Adam Cole</h3><p class="mt-3 text-xs leading-6 text-stone-600">Careful assessment and clearly explained options for restorative and implant dentistry.</p><p class="mt-4 border-t border-[#E7E2D8] pt-3 text-[9px] uppercase tracking-[.12em] text-stone-500">Consultation · Planning · Aftercare</p></div></article>
+          <article class="rounded-2xl border border-[#E7E2D8] bg-white p-3 shadow-[0_8px_24px_rgba(15,41,34,.07)]"><div class="photo-frame aspect-[4/5] overflow-hidden rounded-xl"><img class="h-full w-full object-cover object-top" src="https://images.unsplash.com/photo-1673865641073-4479f93a7776?auto=format&fit=crop&crop=faces&w=900&h=1125&q=85" alt="Studio portrait of Dr. Leila Rahman in professional medical attire" loading="lazy"></div><div class="px-2 pb-2 pt-5"><p class="text-[9px] uppercase tracking-[.18em] text-[#8D703C]">Aesthetic medicine</p><h3 class="mt-2 font-serif text-3xl text-forest">Dr. Leila Rahman</h3><p class="mt-3 text-xs leading-6 text-stone-600">Skin-health consultations guided by individual goals, careful assessment, and a light touch.</p><p class="mt-4 border-t border-[#E7E2D8] pt-3 text-[9px] uppercase tracking-[.12em] text-stone-500">Consultation · Planning · Aftercare</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="standards" class="border-y border-[#E7E2D8] bg-warmstone py-24 lg:py-28">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="mb-14 max-w-2xl">
+          <p class="mb-3 text-[10px] uppercase tracking-[.24em] text-[#8D703C]">Patient reviews · clinical standards</p>
+          <h2 class="font-serif text-5xl leading-none text-forest sm:text-6xl">Care you can verify.</h2>
+          <p class="mt-5 max-w-xl text-sm leading-7 text-stone-600">We believe trust comes from clear sources, transparent choices, and time to make an informed decision.</p>
+        </div>
+        <div class="grid gap-4 md:grid-cols-3">
+          <article class="border border-[#E7E2D8] bg-white p-6 shadow-[0_8px_24px_rgba(15,41,34,.05)]">
+            <p class="text-[9px] uppercase tracking-[.18em] text-[#8D703C]">01 · Patient feedback</p>
+            <h3 class="mt-3 font-serif text-3xl text-forest">Reviews, at the source.</h3>
+            <p class="mt-3 text-xs leading-6 text-stone-600">We don't publish illustrative or unattributed testimonials. Patient reviews should be read on their original, independently hosted profile.</p>
+          </article>
+          <article class="border border-[#E7E2D8] bg-white p-6 shadow-[0_8px_24px_rgba(15,41,34,.05)]">
+            <p class="text-[9px] uppercase tracking-[.18em] text-[#8D703C]">02 · Clinical credentials</p>
+            <h3 class="mt-3 font-serif text-3xl text-forest">Credentials you can check.</h3>
+            <p class="mt-3 text-xs leading-6 text-stone-600">Ask for your clinician's registration details and qualifications, then verify them directly with the relevant professional regulator.</p>
+          </article>
+          <article class="border border-[#E7E2D8] bg-white p-6 shadow-[0_8px_24px_rgba(15,41,34,.05)]">
+            <p class="text-[9px] uppercase tracking-[.18em] text-[#8D703C]">03 · Informed care</p>
+            <h3 class="mt-3 font-serif text-3xl text-forest">A clear plan before care.</h3>
+            <p class="mt-3 text-xs leading-6 text-stone-600">Treatment options, relevant risks, and a written estimate are discussed before you decide. Starting fees are shown alongside each service.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="journey" class="border-y border-white/10 bg-[#0F2922] py-24 text-white lg:py-28">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="mb-14 max-w-2xl"><p class="mb-3 text-[10px] uppercase tracking-[.24em] text-[#C29B52]">The patient journey</p><h2 class="font-serif text-5xl leading-none text-white sm:text-6xl">Unhurried, at every step.</h2></div>
+        <div class="grid gap-8 md:grid-cols-3 md:gap-10">
+          <article class="border-t border-white/20 pt-5"><p class="font-serif text-2xl text-[#C29B52]">01</p><h3 class="mt-4 font-serif text-3xl text-white">A first conversation</h3><p class="mt-3 text-xs leading-6 text-white/75">Tell us what matters to you. We’ll take time to understand your priorities and answer your questions.</p></article>
+          <article class="border-t border-white/20 pt-5"><p class="font-serif text-2xl text-[#C29B52]">02</p><h3 class="mt-4 font-serif text-3xl text-white">A clear plan</h3><p class="mt-3 text-xs leading-6 text-white/75">Your clinician explains suitable options, expected steps, and fees before you decide how to proceed.</p></article>
+          <article class="border-t border-white/20 pt-5"><p class="font-serif text-2xl text-[#C29B52]">03</p><h3 class="mt-4 font-serif text-3xl text-white">Care that continues</h3><p class="mt-3 text-xs leading-6 text-white/75">Leave with practical aftercare guidance and a point of contact for any questions along the way.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="border-t border-[#E7E2D8] bg-warmstone py-24 lg:py-28">
+      <div class="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[.72fr_1.28fr] lg:px-8">
+        <div><p class="mb-3 text-xs uppercase tracking-[.24em] text-gold">A few thoughtful answers</p><h2 class="font-serif text-4xl text-forest sm:text-5xl">Good to know.</h2><p class="mt-4 max-w-sm text-sm leading-6 text-stone-600">Still have a question? Ask Dr. Lumière or book a personal consultation with our team.</p><button type="button" class="mt-6 text-sm font-semibold text-forest hover:text-gold" data-open-assistant>Ask Dr. Lumière <span aria-hidden="true">↗</span></button></div>
+        <div class="space-y-3">
+          <details class="faq-item group border-b border-[#E7E2D8] px-1 py-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-5 font-serif text-2xl text-forest">How much do treatments cost?<span class="faq-chevron text-gold transition">⌄</span></summary><p class="mt-3 pr-6 text-xs leading-6 text-stone-600">Consultations start at $120, teeth whitening at $180, HydraFacial at $220, laser skin rejuvenation at $320, and invisible aligners or dental implants at $450. These are starting prices; a written estimate is shared before care begins.</p></details>
+          <details class="faq-item group border-b border-[#E7E2D8] px-1 py-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-5 font-serif text-2xl text-forest">Where are Lumière clinics located?<span class="faq-chevron text-gold transition">⌄</span></summary><p class="mt-3 pr-6 text-xs leading-6 text-stone-600">Our London clinic is on Harley Street, and our Dubai clinic is in DIFC. Request an appointment below and our concierge will share the precise address and arrival details.</p></details>
+          <details class="faq-item group border-b border-[#E7E2D8] px-1 py-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-5 font-serif text-2xl text-forest">Do you offer same-day appointments?<span class="faq-chevron text-gold transition">⌄</span></summary><p class="mt-3 pr-6 text-xs leading-6 text-stone-600">Same-day availability can change. Choose a date in the booking form to see live appointment slots, and our team will confirm your request.</p></details>
+          <details class="faq-item group border-b border-[#E7E2D8] px-1 py-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-5 font-serif text-2xl text-forest">What if I feel nervous about dental care?<span class="faq-chevron text-gold transition">⌄</span></summary><p class="mt-3 pr-6 text-xs leading-6 text-stone-600">Your comfort matters. Tell us what would help when you book, and your clinician can take time to explain each step and discuss options with you.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section id="booking" class="border-t border-[#E7E2D8] bg-porcelain py-24 text-forest lg:py-28">
+      <div class="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[.8fr_1.2fr] lg:px-8">
+        <div class="pt-4">
+          <p class="mb-3 text-[10px] uppercase tracking-[.24em] text-[#8D703C]">Appointments</p>
+          <h2 class="font-serif text-5xl leading-none sm:text-6xl">Begin with a conversation.</h2>
+          <p class="mt-6 max-w-md text-sm leading-7 text-stone-600">Share a few details and a preferred time. Our patient coordinator will be in touch to confirm availability and answer any questions.</p>
+          <div class="mt-10 border-t border-[#E7E2D8] pt-5"><p class="text-[9px] uppercase tracking-[.18em] text-stone-500">Clinic hours</p><p class="mt-2 font-serif text-2xl">Monday–Saturday</p><p class="mt-1 text-xs text-stone-600">9am–6pm · London and Dubai</p></div>
+        </div>
+        <div class="border border-[#E7E2D8] bg-white p-5 text-ink sm:p-8">
+          <div id="booking-form-wrap">
+            <h3 class="font-serif text-3xl text-forest">Request a visit</h3>
+            <p class="mt-2 text-xs leading-5 text-stone-500">A coordinator will confirm your appointment personally.</p>
+            <form id="booking-form" class="mt-7 space-y-5" novalidate>
+              <div class="grid gap-4 sm:grid-cols-2">
+                <label class="block text-xs font-semibold text-stone-600">Full name
+                  <input required name="name" autocomplete="name" maxlength="100" class="mt-2 w-full border border-[#E7E2D8] bg-white px-4 py-3.5 text-xs outline-none transition focus:border-gold focus:ring-1 focus:ring-gold/20" placeholder="Your full name">
+                </label>
+                <label class="block text-xs font-semibold text-stone-600">Phone / WhatsApp
+                  <input required name="phone" type="tel" autocomplete="tel" maxlength="30" class="mt-2 w-full border border-[#E7E2D8] bg-white px-4 py-3.5 text-xs outline-none transition focus:border-gold focus:ring-1 focus:ring-gold/20" placeholder="+1 555 000 0000">
+                </label>
+              </div>
+              <label class="block text-xs font-semibold text-stone-600">Email address
+                <input required name="email" type="email" autocomplete="email" maxlength="254" class="mt-2 w-full border border-[#E7E2D8] bg-white px-4 py-3.5 text-xs outline-none transition focus:border-gold focus:ring-1 focus:ring-gold/20" placeholder="you@example.com">
+              </label>
+              <fieldset>
+                <legend class="text-xs font-semibold text-stone-600">Treatments <span class="font-normal text-stone-400">(select all that apply)</span></legend>
+                <div class="mt-2 grid gap-2 sm:grid-cols-2">
+                  <label class="flex items-center gap-2 border border-[#E7E2D8] bg-white px-3 py-3 text-xs"><input class="booking-treatment accent-[#0F2922]" type="checkbox" name="treatments" value="Teeth Whitening"><span>Teeth Whitening</span></label>
+                  <label class="flex items-center gap-2 border border-[#E7E2D8] bg-white px-3 py-3 text-xs"><input class="booking-treatment accent-[#0F2922]" type="checkbox" name="treatments" value="Invisible Aligners"><span>Invisible Aligners</span></label>
+                  <label class="flex items-center gap-2 border border-[#E7E2D8] bg-white px-3 py-3 text-xs"><input class="booking-treatment accent-[#0F2922]" type="checkbox" name="treatments" value="HydraFacial"><span>HydraFacial</span></label>
+                  <label class="flex items-center gap-2 border border-[#E7E2D8] bg-white px-3 py-3 text-xs"><input class="booking-treatment accent-[#0F2922]" type="checkbox" name="treatments" value="Laser Skin Rejuvenation"><span>Laser Skin Rejuvenation</span></label>
+                  <label class="flex items-center gap-2 border border-[#E7E2D8] bg-white px-3 py-3 text-xs"><input class="booking-treatment accent-[#0F2922]" type="checkbox" name="treatments" value="Dental Implants"><span>Dental Implants</span></label>
+                  <label class="flex items-center gap-2 border border-[#E7E2D8] bg-white px-3 py-3 text-xs"><input class="booking-treatment accent-[#0F2922]" type="checkbox" name="treatments" value="Consultation"><span>First Consultation</span></label>
+                </div>
+              </fieldset>
+              <div class="grid gap-4 sm:grid-cols-2">
+                <label class="block text-xs font-semibold text-stone-600">Clinic location
+                  <select required id="booking-location" name="location" class="mt-2 w-full border border-[#E7E2D8] bg-white px-4 py-3.5 text-xs outline-none focus:border-gold">
+                    <option value="">Choose a clinic</option><option value="London">Harley Street, London</option><option value="Dubai">DIFC, Dubai</option>
+                  </select>
+                </label>
+                <label class="block text-xs font-semibold text-stone-600">Appointment priority
+                  <select id="booking-priority" name="priority" class="mt-2 w-full border border-[#E7E2D8] bg-white px-4 py-3.5 text-xs outline-none focus:border-gold">
+                    <option value="Standard">Standard</option><option value="Express Same-Day">Express Same-Day · +$50</option>
+                  </select>
+                </label>
+              </div>
+              <label class="block text-xs font-semibold text-stone-600">Care plan notes <span class="font-normal text-stone-400">(optional)</span>
+                <textarea id="booking-notes" name="notes" rows="3" maxlength="500" class="mt-2 w-full resize-y border border-[#E7E2D8] bg-white px-4 py-3.5 text-xs leading-5 outline-none transition focus:border-gold focus:ring-1 focus:ring-gold/20" placeholder="Your preferences or questions for the coordinator"></textarea>
+              </label>
+              <div class="grid gap-5 sm:grid-cols-[.75fr_1.25fr]">
+                <label class="block text-xs font-semibold text-stone-600">Preferred date
+                  <input required id="booking-date" name="date" type="date" class="mt-2 w-full border border-[#E7E2D8] bg-white px-4 py-3.5 text-xs outline-none focus:border-gold">
+                </label>
+                <fieldset>
+                  <legend class="text-xs font-semibold text-stone-600">Choose a time</legend>
+                  <div id="slot-list" class="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3" aria-live="polite"></div>
+                  <p id="slot-help" class="mt-2 text-[11px] text-stone-400">Choose a date to see live availability.</p>
+                </fieldset>
+              </div>
+              <p id="booking-error" role="alert" class="hidden rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700"></p>
+              <button id="submit-booking" class="w-full border border-[#0F2922] bg-[#0F2922] px-6 py-4 text-xs font-semibold text-white transition hover:border-[#183A30] hover:bg-[#183A30] disabled:cursor-wait disabled:opacity-60" type="submit">Request appointment <span aria-hidden="true">→</span></button>
+              <p class="text-center text-[11px] leading-5 text-stone-400">By submitting, you agree to be contacted about your appointment. Your details stay private.</p>
+            </form>
+          </div>
+          <div id="booking-confirmation" class="hidden border border-[#E7E2D8] bg-white p-5 sm:p-6" role="status" aria-live="polite">
+            <p class="text-xs font-semibold uppercase tracking-[.2em] text-gold">Appointment request received</p>
+            <h3 class="mt-2 font-serif text-3xl text-forest">Your Lumière clinic pass.</h3>
+            <p class="mt-2 text-sm leading-6 text-stone-600">Keep this pass handy. Your coordinator will contact you to confirm the appointment.</p>
+            <div class="mt-6 grid gap-5 border border-[#E7E2D8] bg-white p-5 sm:grid-cols-[1fr_auto]">
+              <div>
+                <p id="pass-patient-name" class="font-serif text-2xl text-forest"></p>
+                <p class="mt-2 text-[10px] uppercase tracking-[.16em] text-stone-500">Booking ID</p>
+                <p id="pass-booking-id" class="mt-1 text-sm font-semibold tracking-wide text-forest"></p>
+                <dl class="mt-5 space-y-3 text-xs">
+                  <div><dt class="text-stone-400">Treatment plan</dt><dd id="pass-treatments" class="mt-1 font-medium text-stone-700"></dd></div>
+                  <div><dt class="text-stone-400">Date & time</dt><dd id="pass-date-time" class="mt-1 font-medium text-stone-700"></dd></div>
+                  <div><dt class="text-stone-400">Clinic</dt><dd id="pass-location" class="mt-1 font-medium text-stone-700"></dd></div>
+                  <div><dt class="text-stone-400">Request status</dt><dd id="pass-status" class="mt-1 font-medium text-stone-700"></dd></div>
+                </dl>
+              </div>
+              <div class="flex flex-col items-center justify-center border-t border-[#E7E2D8] pt-4 sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0">
+                <div id="booking-qr" class="min-h-[128px] min-w-[128px] bg-white p-1" aria-label="QR code for your clinic pass"></div>
+                <p id="qr-status" class="mt-2 max-w-[150px] text-center text-[9px] leading-4 text-stone-400" role="status"></p>
+              </div>
+            </div>
+            <div class="mt-5 grid gap-3 sm:grid-cols-2">
+              <button id="calendar-invite" type="button" class="border border-[#0F2922] bg-[#0F2922] px-4 py-3.5 text-xs font-semibold text-white transition hover:bg-[#183A30]">Add to Calendar (.ics) ↓</button>
+              <a id="pass-whatsapp" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center border border-[#0F2922] bg-[#0F2922] px-4 py-3.5 text-xs font-semibold text-white transition hover:bg-[#183A30]">Send Pass via WhatsApp ↗</a>
+            </div>
+            <p id="calendar-status" role="status" class="mt-3 hidden text-xs text-red-700"></p>
+            <button id="book-another" type="button" class="mt-5 w-full text-sm font-semibold text-forest">Request another appointment</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="manage-booking-modal" class="fixed inset-0 z-[70] hidden flex items-center justify-center bg-[#0F2922]/65 px-4 py-8" role="dialog" aria-modal="true" aria-labelledby="manage-booking-title">
+    <div class="relative w-full max-w-lg border border-[#E7E2D8] bg-white p-6 shadow-2xl sm:p-8">
+      <button id="manage-booking-close" type="button" class="absolute right-4 top-4 text-2xl text-stone-400 hover:text-forest" aria-label="Close booking manager">×</button>
+      <p class="text-[10px] uppercase tracking-[.2em] text-[#8D703C]">Patient concierge</p>
+      <h2 id="manage-booking-title" class="mt-2 font-serif text-3xl text-forest">Manage your booking.</h2>
+      <p class="mt-2 max-w-md text-xs leading-5 text-stone-600">Enter your booking ID and booking email to verify your appointment. Your email is checked privately and is not included in the response.</p>
+      <form id="manage-booking-form" class="mt-6 space-y-4">
+        <label class="block text-xs font-semibold text-stone-600">Booking ID
+          <input id="manage-booking-id" required pattern="LUM-[0-9]{4}" maxlength="8" autocomplete="off" class="mt-2 w-full border border-[#E7E2D8] bg-white px-4 py-3.5 text-xs uppercase outline-none focus:border-gold" placeholder="LUM-4821">
+        </label>
+        <label class="block text-xs font-semibold text-stone-600">Booking email
+          <input id="manage-booking-email" required type="email" autocomplete="email" maxlength="254" class="mt-2 w-full border border-[#E7E2D8] bg-white px-4 py-3.5 text-xs outline-none focus:border-gold" placeholder="you@example.com">
+        </label>
+        <p id="manage-booking-error" role="alert" class="hidden border border-red-100 bg-red-50 px-4 py-3 text-xs text-red-700"></p>
+        <button id="manage-booking-submit" type="submit" class="w-full bg-[#0F2922] px-5 py-4 text-xs font-semibold text-white transition hover:bg-[#183A30]">Find my appointment <span aria-hidden="true">→</span></button>
+      </form>
+      <div id="manage-booking-result" class="mt-5 hidden border border-[#E7E2D8] bg-white p-5" aria-live="polite">
+        <div class="flex items-start justify-between gap-4"><div><p id="managed-booking-id" class="text-[10px] uppercase tracking-[.18em] text-stone-400"></p><h3 id="managed-booking-name" class="mt-1 font-serif text-2xl text-forest"></h3></div><span id="managed-booking-status" class="border border-[#E7E2D8] px-3 py-1.5 text-[10px] font-semibold text-forest"></span></div>
+        <p id="managed-booking-details" class="mt-4 text-xs leading-5 text-stone-600"></p>
+        <button id="cancel-managed-booking" type="button" class="mt-5 border border-red-200 px-4 py-2.5 text-xs font-semibold text-red-700 transition hover:bg-red-50">Cancel this appointment</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="border-t border-[#E7E2D8] bg-warmstone text-forest">
+    <div class="mx-auto flex max-w-7xl flex-col gap-8 px-5 py-10 md:flex-row md:items-center md:justify-between lg:px-8">
+      <a href="#" class="flex items-center gap-3"><span class="grid h-10 w-10 place-items-center rounded-full border border-gold font-serif text-xl text-gold">L</span><span class="font-serif text-2xl">Lumière</span></a>
+      <p class="text-[10px] uppercase tracking-[.14em] text-stone-500">Private dentistry · aesthetic medicine</p>
+      <div class="flex gap-5 text-[10px] text-stone-600"><a class="hover:text-forest" href="#treatments">Treatments</a><a class="hover:text-forest" href="#team">Our clinicians</a><a class="hover:text-forest" href="/admin">Clinic admin</a></div>
+    </div>
+    <div class="border-t border-[#E7E2D8] px-5 py-4 text-center text-[9px] uppercase tracking-[.12em] text-stone-500">© <span id="year"></span> Lumière Dental & Aesthetic Clinic · London · Dubai</div>
+  </footer>
+  <section id="assistant-panel" class="assistant-panel" role="dialog" aria-modal="false" aria-labelledby="assistant-title" hidden>
+    <header class="flex items-center justify-between gap-3 border-b border-[#E7E2D8] bg-white px-4 py-3.5">
+      <div class="flex min-w-0 items-center gap-3">
+        <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[#C29B52]/60 font-serif text-sm font-semibold text-[#8D703C]">DL</span>
+        <div class="min-w-0"><h2 id="assistant-title" class="truncate text-xs font-semibold text-forest">Dr. Lumière <span class="font-normal text-stone-500">· Virtual Care Specialist</span></h2><p class="mt-1 flex items-center gap-1.5 text-[10px] text-stone-500"><span class="status-dot h-1.5 w-1.5 rounded-full"></span>Online · Replies stay on this page</p></div>
+      </div>
+      <button id="assistant-close" type="button" class="grid h-8 w-8 shrink-0 place-items-center text-xl text-stone-500 transition hover:text-forest" aria-label="Close Dr. Lumière assistant">×</button>
+    </header>
+    <div id="assistant-scroll" class="assistant-chat-scroll min-h-0 flex-1 overflow-y-auto px-4 py-4">
+      <div id="assistant-messages" class="space-y-3" aria-live="polite">
+        <p class="assistant-message">Welcome. I'm Dr. Lumière, your virtual care specialist. Ask me up to three questions about our treatments, prices, or clinic. I can share general information, but I can't diagnose or replace a clinician's advice.</p>
+      </div>
+      <div id="assistant-suggestions" class="mt-4 flex flex-wrap gap-2">
+        <button type="button" class="assistant-suggestion">Tooth pain / sensitivity</button>
+        <button type="button" class="assistant-suggestion">Teeth whitening cost</button>
+        <button type="button" class="assistant-suggestion">Acne / HydraFacial</button>
+        <button type="button" class="assistant-suggestion">Book consultation</button>
+      </div>
+      <div id="assistant-handoff" class="mt-4 hidden border border-[#E7E2D8] bg-warmstone p-4">
+        <p id="assistant-handoff-copy" class="text-xs leading-5 text-forest">For a personalized clinical assessment and to lock in your exact appointment slot, our senior doctor at Lumière Clinic can assist you directly on WhatsApp!</p>
+        <a id="assistant-whatsapp" href="https://wa.me/15550192834" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex w-full items-center justify-center border border-[#0F2922] bg-[#0F2922] px-4 py-3 text-xs font-semibold text-white transition hover:bg-[#183A30]">Chat with Doctor on WhatsApp <span class="ml-1" aria-hidden="true">→</span></a>
+        <button id="assistant-book-slot" type="button" class="mt-3 w-full border border-[#E7E2D8] bg-white px-4 py-2.5 text-xs font-semibold text-forest transition hover:border-gold">Book Slot Below <span aria-hidden="true">↓</span></button>
+      </div>
+      <p class="mt-4 text-center text-[10px] leading-4 text-stone-400">For severe pain, swelling, heavy bleeding, or trouble breathing/swallowing, seek urgent in-person care.</p>
+    </div>
+    <div class="border-t border-[#E7E2D8] bg-white px-4 py-3">
+      <div class="mb-2 flex items-center justify-between gap-3"><span id="assistant-counter" class="text-[10px] font-medium text-stone-400">Ask up to 3 questions</span><span class="text-[10px] text-stone-300">General guidance only</span></div>
+      <form id="assistant-form" class="flex items-center gap-2">
+        <label class="sr-only" for="assistant-input">Ask Dr. Lumière a question</label>
+        <input id="assistant-input" type="text" maxlength="280" autocomplete="off" placeholder="Type your question…" class="min-w-0 flex-1 border border-[#E7E2D8] bg-white px-4 py-3 text-xs outline-none transition focus:border-gold">
+        <button id="assistant-send" type="submit" class="grid h-10 w-10 shrink-0 place-items-center bg-forest text-white transition hover:bg-[#183A30] disabled:cursor-not-allowed disabled:opacity-40" aria-label="Send question"><span aria-hidden="true">↑</span></button>
+      </form>
+    </div>
+  </section>
+
+  <div id="assistant-launcher" class="concierge-widget">
+    <button id="assistant-toggle" class="concierge-toggle" type="button" aria-expanded="false" aria-controls="assistant-panel" aria-label="Ask Dr. Lumière">
+      <span class="concierge-mark" aria-hidden="true">DL</span>
+      <span class="text-left"><span class="concierge-label block">Ask Dr. Lumière</span><span class="concierge-status mt-0.5"><span class="status-dot h-1.5 w-1.5 rounded-full"></span>Available</span></span>
+    </button>
+    <button id="assistant-drag-handle" class="concierge-grip" type="button" aria-label="Drag to reposition the concierge" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight" title="Drag to move">⋮⋮</button>
+  </div>
+
+  <script>
+    (() => {
+      const slots = ['10:00 AM', '11:30 AM', '02:00 PM', '04:00 PM', '05:30 PM'];
+      const treatmentCatalog = [
+        { name: 'Teeth Whitening', price: 180, minutes: 60, followUp: 'Whitening: review if sensitivity persists' },
+        { name: 'Invisible Aligners', price: 450, minutes: 45, followUp: 'Aligners: review schedule set by your clinician' },
+        { name: 'HydraFacial', price: 220, minutes: 60, followUp: 'HydraFacial: optional review in 4–6 weeks' },
+        { name: 'Laser Skin Rejuvenation', price: 320, minutes: 45, followUp: 'Laser: interval set after skin assessment' },
+        { name: 'Dental Implants', price: 450, minutes: 90, followUp: 'Implants: clinician-directed review schedule' },
+        { name: 'Consultation', price: 120, minutes: 30, followUp: 'Consultation: next steps agreed at your visit' }
+      ];
+      const locations = {
+        London: { address: 'Harley Street, London', timeZone: 'Europe/London' },
+        Dubai: { address: 'DIFC, Dubai', timeZone: 'Asia/Dubai' }
+      };
+      const expressFee = 50;
+      const form = document.getElementById('booking-form');
+      const dateInput = document.getElementById('booking-date');
+      const locationInput = document.getElementById('booking-location');
+      const priorityInput = document.getElementById('booking-priority');
+      const notesInput = document.getElementById('booking-notes');
+      const slotList = document.getElementById('slot-list');
+      const slotHelp = document.getElementById('slot-help');
+      const errorBox = document.getElementById('booking-error');
+      const submitButton = document.getElementById('submit-booking');
+      let selectedTime = '';
+      let requestSequence = 0;
+      let confirmedBooking = null;
+      const today = new Date();
+      const localToday = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+      dateInput.min = localToday;
+      document.getElementById('year').textContent = String(today.getFullYear());
+
+      function clinicToday() {
+        const timeZone = locations[locationInput.value]?.timeZone;
+        if (!timeZone) return localToday;
+        const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', {
+          timeZone,
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit'
+        }).formatToParts(new Date())
+          .filter((part) => part.type !== 'literal')
+          .map((part) => [part.type, part.value]));
+        return `${parts.year}-${parts.month}-${parts.day}`;
+      }
+
+      function syncDateMinimum() {
+        const minimumDate = clinicToday();
+        dateInput.min = minimumDate;
+        if ((dateInput.value && dateInput.value < minimumDate) || priorityInput.value === 'Express Same-Day') {
+          dateInput.value = minimumDate;
+        }
+      }
+
+      function selectedTreatments() {
+        return [...form.querySelectorAll('.booking-treatment:checked')].map((input) => input.value);
+      }
+
+      function formatChairTime(minutes) {
+        if (!minutes) return 'Select a treatment';
+        const hours = Math.floor(minutes / 60);
+        const remainder = minutes % 60;
+        if (!hours) return `${remainder} min`;
+        return remainder ? `${hours} hr ${remainder} min` : `${hours} hr`;
+      }
+
+      function selectedPlan() {
+        const selectedNames = [...document.querySelectorAll('.care-plan-treatment:checked')].map((input) => input.value);
+        const treatments = treatmentCatalog.filter((item) => selectedNames.includes(item.name));
+        const priority = document.querySelector('input[name="plan-priority"]:checked').value;
+        const chairMinutes = treatments.reduce((sum, item) => sum + item.minutes, 0);
+        const treatmentTotal = treatments.reduce((sum, item) => sum + item.price, 0);
+        return {
+          treatments,
+          priority,
+          chairMinutes,
+          total: treatmentTotal + (priority === 'Express Same-Day' && treatments.length ? expressFee : 0),
+          followUp: [...new Set(treatments.map((item) => item.followUp))]
+        };
+      }
+
+      function renderCarePlan() {
+        const plan = selectedPlan();
+        document.getElementById('plan-total').textContent = `$${plan.total.toLocaleString('en-US')}`;
+        document.getElementById('plan-chair-time').textContent = formatChairTime(plan.chairMinutes);
+        document.getElementById('plan-follow-up').textContent = plan.followUp.length
+          ? `${plan.followUp.join('; ')}. Indicative only.`
+          : 'Discussed after clinical assessment';
+        document.getElementById('plan-selection-error').classList.add('hidden');
+      }
+
+      function renderSlots(booked = [], loading = false) {
+        slotList.replaceChildren();
+        slots.forEach((time) => {
+          const button = document.createElement('button');
+          const isBooked = booked.includes(time);
+          button.type = 'button';
+          button.textContent = isBooked ? `${time} · Booked` : time;
+          button.disabled = isBooked || loading || !dateInput.value || !locationInput.value;
+          button.className = `slot-button rounded-lg border px-2 py-2.5 text-[11px] font-medium transition sm:text-xs ${isBooked ? 'border-stone-100 bg-stone-100 text-stone-400' : selectedTime === time ? 'border-forest bg-forest text-white' : 'border-stone-200 text-stone-600 hover:border-forest hover:text-forest'}`;
+          button.setAttribute('aria-pressed', String(selectedTime === time));
+          button.addEventListener('click', () => {
+            selectedTime = time;
+            renderSlots(booked);
+          });
+          slotList.append(button);
+        });
+        if (loading) slotHelp.textContent = 'Checking live availability…';
+        else if (!dateInput.value || !locationInput.value) slotHelp.textContent = 'Choose a clinic and date to see live availability.';
+        else if (booked.length === slots.length) slotHelp.textContent = 'All times are booked for this date. Please choose another.';
+        else slotHelp.textContent = booked.length ? 'Unavailable times are shown as booked.' : 'All times currently available.';
+      }
+
+      async function loadSlots() {
+        const sequence = ++requestSequence;
+        selectedTime = '';
+        errorBox.classList.add('hidden');
+        if (!dateInput.value || !locationInput.value) return renderSlots();
+        renderSlots([], true);
+        try {
+          const query = new URLSearchParams({ date: dateInput.value, location: locationInput.value });
+          const response = await fetch(`/api/slots?${query}`);
+          const data = await response.json();
+          if (!response.ok) throw new Error(data.error || 'Could not load availability.');
+          if (sequence === requestSequence) renderSlots(data.bookedSlots || []);
+        } catch (error) {
+          if (sequence === requestSequence) {
+            renderSlots(slots);
+            slotHelp.textContent = 'Availability could not be loaded. Please refresh or try again.';
+            showError(error.message);
+          }
+        }
+      }
+
+      function showError(message) {
+        errorBox.textContent = message;
+        errorBox.classList.remove('hidden');
+      }
+
+      dateInput.addEventListener('change', loadSlots);
+      locationInput.addEventListener('change', () => {
+        syncDateMinimum();
+        loadSlots();
+      });
+      form.querySelectorAll('input, select, textarea').forEach((input) => {
+        input.addEventListener('input', () => errorBox.classList.add('hidden'));
+      });
+      priorityInput.addEventListener('change', () => {
+        if (priorityInput.value === 'Express Same-Day') {
+          syncDateMinimum();
+          loadSlots();
+        }
+      });
+      document.querySelectorAll('[data-treatment]').forEach((link) => {
+        link.addEventListener('click', () => {
+          const treatment = link.getAttribute('data-treatment');
+          const checkbox = [...form.querySelectorAll('.booking-treatment')].find((input) => input.value === treatment);
+          if (checkbox) checkbox.checked = true;
+        });
+      });
+      document.querySelectorAll('.care-plan-treatment, input[name="plan-priority"]').forEach((input) => {
+        input.addEventListener('change', renderCarePlan);
+      });
+
+      document.getElementById('lock-care-plan').addEventListener('click', () => {
+        const plan = selectedPlan();
+        if (!plan.treatments.length) {
+          document.getElementById('plan-selection-error').classList.remove('hidden');
+          return;
+        }
+        const names = plan.treatments.map((item) => item.name);
+        form.querySelectorAll('.booking-treatment').forEach((input) => {
+          input.checked = names.includes(input.value);
+        });
+        priorityInput.value = plan.priority;
+        syncDateMinimum();
+        notesInput.value = `Care plan request: ${names.join(', ')}. Priority: ${plan.priority}. Estimated chair time: ${formatChairTime(plan.chairMinutes)}. Recommended follow-up: ${plan.followUp.join('; ')}. Indicative only; please confirm after clinical assessment.`;
+        if (dateInput.value && locationInput.value) loadSlots();
+        document.getElementById('booking').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        window.setTimeout(() => {
+          if (!locationInput.value) locationInput.focus();
+          else if (!dateInput.value) dateInput.focus();
+          else document.getElementById('booking-form').querySelector('.booking-treatment:checked').focus();
+        }, 500);
+      });
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        errorBox.classList.add('hidden');
+        if (!form.reportValidity()) return;
+        if (!selectedTreatments().length) return showError('Please choose at least one treatment.');
+        if (!selectedTime) return showError('Please choose one of the available appointment times.');
+        if (priorityInput.value === 'Express Same-Day' && dateInput.value !== clinicToday()) {
+          return showError('Express Same-Day requests must be booked for today.');
+        }
+        submitButton.disabled = true;
+        submitButton.textContent = 'Sending your request…';
+        const formData = new FormData(form);
+        const payload = Object.fromEntries(formData.entries());
+        payload.treatments = formData.getAll('treatments');
+        payload.time = selectedTime;
+        try {
+          const response = await fetch('/api/bookings', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await response.json();
+          if (!response.ok) {
+            if (response.status === 409) await loadSlots();
+            throw new Error(data.error || 'We could not submit your request. Please try again.');
+          }
+          confirmedBooking = data.booking;
+          renderClinicPass(confirmedBooking);
+          document.getElementById('booking-form-wrap').classList.add('hidden');
+          document.getElementById('booking-confirmation').classList.remove('hidden');
+        } catch (error) {
+          showError(error.message);
+        } finally {
+          submitButton.disabled = false;
+          submitButton.innerHTML = 'Request appointment <span aria-hidden="true">→</span>';
+        }
+      });
+
+      document.getElementById('book-another').addEventListener('click', () => {
+        form.reset();
+        selectedTime = '';
+        confirmedBooking = null;
+        document.getElementById('booking-confirmation').classList.add('hidden');
+        document.getElementById('booking-form-wrap').classList.remove('hidden');
+        renderSlots();
+        window.location.hash = 'booking';
+      });
+
+      function renderClinicPass(booking) {
+        const treatmentNames = Array.isArray(booking.treatments) ? booking.treatments : [booking.treatment];
+        const clinic = locations[booking.location] || locations.London;
+        const treatmentText = treatmentNames.join(', ');
+        const appointmentText = `${booking.date} · ${booking.time}`;
+        const qrDetails = [
+          `ID:${booking.id}`,
+          `T:${treatmentText}`,
+          `D:${booking.date} ${booking.time}`,
+          `C:${clinic.address}`,
+          `P:${booking.priority || 'Standard'}`
+        ].join('|');
+        const passDetails = [
+          'Lumière Dental & Aesthetic Clinic',
+          `Patient: ${booking.name}`,
+          `Booking ID: ${booking.id}`,
+          `Treatment: ${treatmentText}`,
+          `Date and time: ${appointmentText}`,
+          `Clinic: ${clinic.address}`,
+          `Priority: ${booking.priority || 'Standard'}`
+        ].join('\n');
+
+        document.getElementById('pass-patient-name').textContent = booking.name;
+        document.getElementById('pass-booking-id').textContent = booking.id;
+        document.getElementById('pass-treatments').textContent = treatmentText;
+        document.getElementById('pass-date-time').textContent = appointmentText;
+        document.getElementById('pass-location').textContent = clinic.address;
+        document.getElementById('pass-status').textContent = booking.status;
+        const qrBox = document.getElementById('booking-qr');
+        const qrStatus = document.getElementById('qr-status');
+        qrBox.replaceChildren();
+        if (typeof QRCode === 'function') {
+          try {
+            new QRCode(qrBox, {
+              text: qrDetails,
+              width: 128,
+              height: 128,
+              colorDark: '#0F2922',
+              colorLight: '#FFFFFF',
+              correctLevel: QRCode.CorrectLevel.L
+            });
+            qrStatus.textContent = 'Scan for booking details';
+          } catch (error) {
+            console.error('Unable to generate the clinic pass QR code:', error);
+            qrStatus.textContent = 'QR code unavailable. Your Booking ID remains valid.';
+          }
+        } else {
+          qrStatus.textContent = 'QR code unavailable. Your Booking ID remains valid.';
+        }
+        const whatsappMessage = `Lumière Clinic pass\n${passDetails}`;
+        document.getElementById('pass-whatsapp').href = `https://wa.me/15550192834?text=${encodeURIComponent(whatsappMessage)}`;
+        document.getElementById('calendar-status').classList.add('hidden');
+      }
+
+      function icsEscape(value) {
+        return String(value)
+          .replace(/\\/g, '\\\\')
+          .replace(/\r?\n/g, '\\n')
+          .replace(/,/g, '\\,')
+          .replace(/;/g, '\\;');
+      }
+
+      function clinicLocalDateTimeToUtc(date, time, timeZone) {
+        const [year, month, day] = date.split('-').map(Number);
+        const [clock, period] = time.split(' ');
+        let [hour, minute] = clock.split(':').map(Number);
+        hour = (hour % 12) + (period === 'PM' ? 12 : 0);
+        const wallClockAsUtc = Date.UTC(year, month - 1, day, hour, minute);
+        const formatter = new Intl.DateTimeFormat('en-US', {
+          timeZone,
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hourCycle: 'h23'
+        });
+        const parts = Object.fromEntries(formatter.formatToParts(new Date(wallClockAsUtc))
+          .filter((part) => part.type !== 'literal')
+          .map((part) => [part.type, Number(part.value)]));
+        const representedAsUtc = Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute, parts.second);
+        return new Date(wallClockAsUtc - (representedAsUtc - wallClockAsUtc));
+      }
+
+      function icsUtc(date) {
+        return date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+      }
+
+      document.getElementById('calendar-invite').addEventListener('click', () => {
+        if (!confirmedBooking) return;
+        const clinic = locations[confirmedBooking.location] || locations.London;
+        const start = clinicLocalDateTimeToUtc(confirmedBooking.date, confirmedBooking.time, clinic.timeZone);
+        const treatments = Array.isArray(confirmedBooking.treatments) ? confirmedBooking.treatments : [confirmedBooking.treatment];
+        const minutes = Number(confirmedBooking.estimatedChairMinutes) ||
+          treatments.reduce((sum, name) => sum + (treatmentCatalog.find((item) => item.name === name)?.minutes || 30), 0);
+        const end = new Date(start.getTime() + minutes * 60 * 1000);
+        const details = [
+          `Booking ID: ${confirmedBooking.id}`,
+          `Patient: ${confirmedBooking.name}`,
+          `Treatment: ${treatments.join(', ')}`,
+          `Priority: ${confirmedBooking.priority || 'Standard'}`
+        ].join('\n');
+        const lines = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Lumiere Clinic//Appointment Pass//EN',
+          'CALSCALE:GREGORIAN',
+          'BEGIN:VEVENT',
+          `UID:${icsEscape(confirmedBooking.id)}@lumiere-clinic`,
+          `DTSTAMP:${icsUtc(new Date())}`,
+          `DTSTART:${icsUtc(start)}`,
+          `DTEND:${icsUtc(end)}`,
+          `SUMMARY:${icsEscape(`Lumière Clinic · ${treatments.join(', ')}`)}`,
+          `DESCRIPTION:${icsEscape(details)}`,
+          `LOCATION:${icsEscape(clinic.address)}`,
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ];
+        const blob = new Blob([`${lines.join('\r\n')}\r\n`], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `lumiere-${confirmedBooking.id}.ics`;
+        link.click();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+
+      const manageModal = document.getElementById('manage-booking-modal');
+      const manageForm = document.getElementById('manage-booking-form');
+      const manageError = document.getElementById('manage-booking-error');
+      const manageResult = document.getElementById('manage-booking-result');
+      const manageSubmit = document.getElementById('manage-booking-submit');
+      let managedBooking = null;
+      const manageEmail = document.getElementById('manage-booking-email');
+      const manageId = document.getElementById('manage-booking-id');
+
+      function closeManageModal() {
+        manageModal.classList.add('hidden');
+        manageResult.classList.add('hidden');
+      }
+
+      document.getElementById('manage-booking-open').addEventListener('click', () => {
+        manageModal.classList.remove('hidden');
+        manageId.focus();
+      });
+      document.getElementById('manage-booking-close').addEventListener('click', closeManageModal);
+      manageModal.addEventListener('click', (event) => {
+        if (event.target === manageModal) closeManageModal();
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !manageModal.classList.contains('hidden')) closeManageModal();
+      });
+
+      function renderManagedBooking(booking) {
+        managedBooking = booking;
+        document.getElementById('managed-booking-id').textContent = booking.id;
+        document.getElementById('managed-booking-name').textContent = booking.name;
+        document.getElementById('managed-booking-status').textContent = booking.status;
+        const clinic = locations[booking.location] || locations.London;
+        const treatments = Array.isArray(booking.treatments) ? booking.treatments.join(', ') : booking.treatment;
+        document.getElementById('managed-booking-details').textContent =
+          `${treatments} · ${booking.date} · ${booking.time} · ${clinic.address}`;
+        document.getElementById('cancel-managed-booking').classList.toggle(
+          'hidden',
+          ['Cancelled', 'Checked-In', 'Completed'].includes(booking.status)
+        );
+        manageResult.classList.remove('hidden');
+      }
+
+      manageForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        manageError.classList.add('hidden');
+        manageResult.classList.add('hidden');
+        const id = manageId.value.trim().toUpperCase();
+        const email = manageEmail.value.trim();
+        manageId.value = id;
+        manageSubmit.disabled = true;
+        manageSubmit.textContent = 'Checking…';
+        try {
+          const response = await fetch(`/api/bookings/${encodeURIComponent(id)}`, {
+            headers: { 'x-booking-email': email }
+          });
+          const data = await response.json();
+          if (!response.ok) throw new Error(data.error || 'Could not find that booking.');
+          renderManagedBooking(data.booking);
+        } catch (error) {
+          manageError.textContent = error.message;
+          manageError.classList.remove('hidden');
+        } finally {
+          manageSubmit.disabled = false;
+          manageSubmit.innerHTML = 'Find my appointment <span aria-hidden="true">→</span>';
+        }
+      });
+
+      document.getElementById('cancel-managed-booking').addEventListener('click', async (event) => {
+        if (!managedBooking || !window.confirm(`Cancel appointment ${managedBooking.id}?`)) return;
+        const button = event.currentTarget;
+        button.disabled = true;
+        manageError.classList.add('hidden');
+        try {
+          const response = await fetch(`/api/bookings/${encodeURIComponent(managedBooking.id)}/cancel`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: manageEmail.value.trim() })
+          });
+          const data = await response.json();
+          if (!response.ok) throw new Error(data.error || 'Could not cancel this appointment.');
+          managedBooking.status = data.booking.status;
+          renderManagedBooking(managedBooking);
+          manageError.textContent = 'Your appointment has been cancelled and the slot is available again.';
+          manageError.classList.remove('hidden');
+          if (dateInput.value === managedBooking.date &&
+            (!locationInput.value || locationInput.value === managedBooking.location)) loadSlots();
+        } catch (error) {
+          manageError.textContent = error.message;
+          manageError.classList.remove('hidden');
+        } finally {
+          button.disabled = false;
+        }
+      });
+
+      renderCarePlan();
+    })();
+  </script>
+  <script>
+    (() => {
+      const panel = document.getElementById('assistant-panel');
+      const toggle = document.getElementById('assistant-toggle');
+      const input = document.getElementById('assistant-input');
+      const form = document.getElementById('assistant-form');
+      const sendButton = document.getElementById('assistant-send');
+      const messages = document.getElementById('assistant-messages');
+      const suggestions = document.getElementById('assistant-suggestions');
+      const handoff = document.getElementById('assistant-handoff');
+      const counter = document.getElementById('assistant-counter');
+      const launcher = document.getElementById('assistant-launcher');
+      const dragHandle = document.getElementById('assistant-drag-handle');
+      const questions = [];
+      const handoffMessage = 'For a personalized clinical assessment and to lock in your exact appointment slot, our senior doctor at Lumière Clinic can assist you directly on WhatsApp!';
+      let questionCount = 0;
+      let pointerDrag = null;
+      let draggedSinceClick = false;
+
+      function positionPanel() {
+        if (panel.hidden) return;
+        const launcherRect = launcher.getBoundingClientRect();
+        const panelRect = panel.getBoundingClientRect();
+        const margin = 12;
+        const left = Math.max(margin, Math.min(launcherRect.right - panelRect.width, window.innerWidth - panelRect.width - margin));
+        let top = launcherRect.top - panelRect.height - margin;
+        if (top < margin) top = launcherRect.bottom + margin;
+        top = Math.max(margin, Math.min(top, window.innerHeight - panelRect.height - margin));
+        panel.style.left = `${left}px`;
+        panel.style.top = `${top}px`;
+        panel.style.right = 'auto';
+        panel.style.bottom = 'auto';
+      }
+
+      function moveLauncher(left, top) {
+        const margin = 12;
+        const maxLeft = Math.max(margin, window.innerWidth - launcher.offsetWidth - margin);
+        const maxTop = Math.max(margin, window.innerHeight - launcher.offsetHeight - margin);
+        launcher.style.left = `${Math.max(margin, Math.min(left, maxLeft))}px`;
+        launcher.style.top = `${Math.max(margin, Math.min(top, maxTop))}px`;
+        launcher.style.right = 'auto';
+        launcher.style.bottom = 'auto';
+        positionPanel();
+      }
+
+      function openAssistant() {
+        panel.hidden = false;
+        toggle.setAttribute('aria-expanded', 'true');
+        positionPanel();
+        input.focus();
+      }
+
+      function closeAssistant() {
+        panel.hidden = true;
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.focus();
+      }
+
+      function appendMessage(text, sender) {
+        const message = document.createElement('p');
+        message.className = `assistant-message${sender === 'user' ? ' user' : ''}`;
+        message.textContent = text;
+        messages.append(message);
+      }
+
+      function responseFor(question) {
+        const text = question.toLowerCase();
+        const emergency = /\b(emergency|urgent|unbearable|severe pain|severe toothache|uncontrolled pain|facial swelling|swollen face|heavy bleeding|knocked[- ]out tooth|difficulty breathing|trouble breathing|difficulty swallowing|trouble swallowing|can't breathe|cannot breathe)\b/i.test(question);
+        if (emergency) {
+          return {
+            emergency: true,
+            answer: 'I’m sorry you’re dealing with this. I can’t assess an emergency here. Please contact local emergency services or seek urgent in-person dental/medical care now, especially for trouble breathing or swallowing, facial swelling, heavy bleeding, or severe pain. Don’t wait for an online reply.'
+          };
+        }
+        if (/\b(toothache|tooth pain|sore tooth|dental pain|sensitivity|sensitive teeth|cold drinks|hot drinks|cavity|cavities|decay|tooth hurts)\b/i.test(text)) {
+          return { answer: 'Tooth pain and sensitivity can have different causes, so a dentist needs to examine you to advise safely. A consultation starts at $120; our team can help you choose the next step. If pain is severe or you notice facial swelling, please seek urgent in-person care.' };
+        }
+        if (/\b(aligner|aligners|braces|straighten|crooked teeth|orthodont)\b/i.test(text)) {
+          return { answer: 'Our Invisible Aligners treatment starts at $450. A consultation lets a specialist assess your smile, explain suitability, and provide a personalised plan; the starting price is not a full treatment quote.' };
+        }
+        if (/\b(whiten|whitening|bleach|brighten|yellow teeth)\b/i.test(text)) {
+          return { answer: 'Clinician-led Teeth Whitening starts at $180. Your dentist can check your teeth and gums first, talk through sensitivity considerations, and confirm whether whitening is suitable for you.' };
+        }
+        if (/\b(implant|implants|missing tooth|replace a tooth)\b/i.test(text)) {
+          return { answer: 'Dental Implants start at $450 at Lumière. This is a starting price, not a complete treatment quote; an implant clinician will need to assess your needs and explain the options.' };
+        }
+        if (/\b(acne|breakout|breakouts|hydrafacial|facial|skin cleanse|blackheads)\b/i.test(text)) {
+          return { answer: 'HydraFacial starts at $220 and is one of our skin-refresh treatments. Acne can have many causes, so a consultation (from $120) is a helpful first step to discuss what may suit your skin.' };
+        }
+        if (/\b(pigment|pigmentation|dark spots|sun spots|laser|rejuvenat|uneven skin|skin tone)\b/i.test(text)) {
+          return { answer: 'Laser Skin Rejuvenation starts at $320. A clinician should assess your skin and goals before recommending a treatment; a consultation starts at $120. We can’t diagnose skin conditions in chat.' };
+        }
+        if (/\b(price|prices|pricing|cost|costs|how much|fee|fees)\b/i.test(text)) {
+          return { answer: 'Our starting prices in USD are: Consultation $120, Teeth Whitening $180, HydraFacial $220, Laser Skin Rejuvenation $320, Invisible Aligners $450, and Dental Implants $450. Your clinician confirms a personalised plan and final quote.' };
+        }
+        if (/\b(open|hours|opening|time|times|timing|timings|today|same.day|available|availability)\b/i.test(text)) {
+          return { answer: 'Our listed hours are Monday–Saturday, 9am–6pm. Same-day availability can change; choose a date in the booking form below to check live slots, and our concierge will confirm your request.' };
+        }
+        if (/\b(where|location|located|address|dubai|london|directions)\b/i.test(text)) {
+          return { answer: 'Our London clinic is on Harley Street, and our Dubai clinic is in DIFC. Request a consultation below and our concierge will share the precise address and arrival details.' };
+        }
+        if (/\b(book|booking|appointment|consult|consultation|schedule)\b/i.test(text)) {
+          return { answer: 'A personal consultation starts at $120. You can request an appointment in the booking form below, choose a preferred date and live slot, and our concierge will follow up to confirm.' };
+        }
+        return { answer: 'I can help with tooth pain and sensitivity, aligners, whitening, implants, acne, pigmentation, HydraFacial, laser treatments, prices, hours, and locations. For personalised guidance, a consultation starts at $120.' };
+      }
+
+      function showHandoff() {
+        const summary = questions.map((question, index) => `${index + 1}. ${question}`).join('\n');
+        const message = `Hello Lumière, I'd like a personalized assessment with a senior doctor. My question${questions.length === 1 ? '' : 's'}:\n${summary}`;
+        document.getElementById('assistant-whatsapp').href = `https://wa.me/15550192834?text=${encodeURIComponent(message)}`;
+        handoff.classList.remove('hidden');
+        suggestions.querySelectorAll('button').forEach((button) => { button.disabled = true; });
+        input.disabled = true;
+        input.placeholder = 'Continue with our doctor on WhatsApp';
+        sendButton.disabled = true;
+        counter.textContent = questionCount < 3 ? `Question ${questionCount} of 3 · Doctor handoff ready` : 'Question 3 of 3 · Doctor handoff ready';
+        document.getElementById('assistant-handoff-copy').textContent = handoffMessage;
+      }
+
+      function askQuestion(question) {
+        const trimmedQuestion = question.trim();
+        if (!trimmedQuestion || questionCount >= 3) return;
+        questionCount += 1;
+        questions.push(trimmedQuestion.slice(0, 280));
+        appendMessage(trimmedQuestion, 'user');
+        const response = responseFor(trimmedQuestion);
+        appendMessage(response.answer, 'assistant');
+        counter.textContent = `Question ${questionCount} of 3`;
+        if (response.emergency || questionCount === 3) showHandoff();
+        document.getElementById('assistant-scroll').scrollTop = document.getElementById('assistant-scroll').scrollHeight;
+        positionPanel();
+      }
+
+      toggle.addEventListener('click', () => {
+        if (draggedSinceClick) return;
+        panel.hidden ? openAssistant() : closeAssistant();
+      });
+      document.getElementById('assistant-close').addEventListener('click', closeAssistant);
+      document.querySelectorAll('[data-open-assistant]').forEach((button) => button.addEventListener('click', openAssistant));
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !panel.hidden) closeAssistant();
+      });
+      dragHandle.addEventListener('pointerdown', (event) => {
+        if (event.pointerType === 'mouse' && event.button !== 0) return;
+        const rect = launcher.getBoundingClientRect();
+        pointerDrag = { pointerId: event.pointerId, startX: event.clientX, startY: event.clientY, left: rect.left, top: rect.top, moved: false };
+        dragHandle.setPointerCapture(event.pointerId);
+        event.preventDefault();
+      });
+      dragHandle.addEventListener('pointermove', (event) => {
+        if (!pointerDrag || pointerDrag.pointerId !== event.pointerId) return;
+        const dx = event.clientX - pointerDrag.startX;
+        const dy = event.clientY - pointerDrag.startY;
+        if (!pointerDrag.moved && Math.hypot(dx, dy) < 5) return;
+        pointerDrag.moved = true;
+        moveLauncher(pointerDrag.left + dx, pointerDrag.top + dy);
+      });
+      function finishDragging(event) {
+        if (!pointerDrag || pointerDrag.pointerId !== event.pointerId) return;
+        draggedSinceClick = pointerDrag.moved;
+        pointerDrag = null;
+        if (draggedSinceClick) window.setTimeout(() => { draggedSinceClick = false; }, 0);
+      }
+      dragHandle.addEventListener('pointerup', finishDragging);
+      dragHandle.addEventListener('pointercancel', finishDragging);
+      dragHandle.addEventListener('click', (event) => {
+        if (draggedSinceClick) {
+          event.preventDefault();
+          event.stopPropagation();
+          draggedSinceClick = false;
+        }
+      });
+      dragHandle.addEventListener('keydown', (event) => {
+        const moves = { ArrowUp: [0, -20], ArrowDown: [0, 20], ArrowLeft: [-20, 0], ArrowRight: [20, 0] };
+        const movement = moves[event.key];
+        if (!movement) return;
+        event.preventDefault();
+        const rect = launcher.getBoundingClientRect();
+        moveLauncher(rect.left + movement[0], rect.top + movement[1]);
+      });
+      window.addEventListener('resize', () => {
+        if (launcher.style.left) {
+          const rect = launcher.getBoundingClientRect();
+          moveLauncher(rect.left, rect.top);
+        } else {
+          positionPanel();
+        }
+      });
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        askQuestion(input.value);
+        input.value = '';
+      });
+      suggestions.querySelectorAll('button').forEach((button) => {
+        button.addEventListener('click', () => askQuestion(button.textContent));
+      });
+      document.getElementById('assistant-book-slot').addEventListener('click', () => {
+        closeAssistant();
+        document.getElementById('booking').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      document.querySelectorAll('.hero-frame img, .photo-frame img').forEach((image) => {
+        const useGradientFallback = () => image.classList.add('image-failed');
+        image.addEventListener('error', useGradientFallback, { once: true });
+        if (image.complete && image.naturalWidth === 0) useGradientFallback();
+      });
+    })();
+  </script>
+</body>
+</html>
